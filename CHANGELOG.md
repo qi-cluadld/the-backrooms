@@ -3,6 +3,14 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.0.1
+
+- Fixed the glowstick light rendering as a purple/black missing-texture cube. It is now a
+  small glowing stick standing on the floor (`minecraft:block/cross`), with its own
+  `block/glowstick_light.png` texture.
+- Added `tools/check_assets.py`, which verifies that every model texture, model parent and
+  blockstate model actually exists; the 1.0.0 build failed this check.
+
 ## 1.0.0 — first public release
 
 **Levels.** Eight procedurally generated dimensions: Level 0 (yellow rooms), Level 1

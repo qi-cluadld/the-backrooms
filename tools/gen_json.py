@@ -43,10 +43,15 @@ for name in CUBE_BLOCKS:
     files[f"assets/{NS}/models/item/{name}.json"] = {"parent": f"{NS}:block/{name}"}
 
 # blocks without item forms
-for name in ["reality_tear", "glowstick_light"]:
-    files[f"assets/{NS}/blockstates/{name}.json"] = {"variants": {"": {"model": f"{NS}:block/{name}"}}}
-    files[f"assets/{NS}/models/block/{name}.json"] = {
-        "parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/{name}"}}
+files[f"assets/{NS}/blockstates/reality_tear.json"] = {"variants": {"": {"model": f"{NS}:block/reality_tear"}}}
+files[f"assets/{NS}/models/block/reality_tear.json"] = {
+    "parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/reality_tear"}}
+
+# the glowstick light is a small stick standing on the floor, not a cube
+files[f"assets/{NS}/blockstates/glowstick_light.json"] = {
+    "variants": {"": {"model": f"{NS}:block/glowstick_light"}}}
+files[f"assets/{NS}/models/block/glowstick_light.json"] = {
+    "parent": "minecraft:block/cross", "textures": {"cross": f"{NS}:block/glowstick_light"}}
 
 # outpost beacon: two faction variants
 files[f"assets/{NS}/blockstates/outpost_beacon.json"] = {

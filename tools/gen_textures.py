@@ -721,6 +721,25 @@ def meg_badge():
     return img
 
 
+def glowstick_light_tex():
+    """A glowstick standing on the floor: small bright stick, faint halo."""
+    img = new_img()
+    px = img.load()
+    # halo
+    for (x, y) in ((5, 12), (6, 11), (9, 11), (10, 12), (6, 13), (9, 13), (7, 14), (8, 14)):
+        px[x, y] = (60, 220, 200, 60)
+    # stick body (bottom 7 px)
+    for y in range(9, 16):
+        px[7, y] = (120, 246, 226, 255)
+        px[8, y] = (40, 200, 180, 255)
+    # hot tip and cap
+    for x in range(6, 10):
+        px[x, 9] = (225, 255, 250, 255)
+    px[7, 8] = (240, 255, 252, 255)
+    px[8, 8] = (200, 255, 245, 255)
+    return img
+
+
 def logo():
     """128x128 mod logo in the wallpaper palette."""
     img = Image.new("RGBA", (128, 128), (198, 178, 74, 255))
@@ -769,6 +788,7 @@ def main():
     save(void_block((242, 242, 238)), BLOCKS, "void_white.png")
     save(void_block((16, 16, 18)), BLOCKS, "void_black.png")
     save(level_door(), BLOCKS, "level_door.png")
+    save(glowstick_light_tex(), BLOCKS, "glowstick_light.png")
 
     save(almond_water(), ITEMS, "almond_water.png")
     save(glowstick(), ITEMS, "glowstick.png")
