@@ -3,6 +3,20 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.0.4
+
+- **No more vanilla mobs in the Backrooms.** Three fixes:
+  - `createBiomes` was a no-op, so chunk biomes were never populated. The generator now uses
+    the vanilla implementation and fills them from its biome source.
+  - The levels used `minecraft:plains` as their biome, which carries the full overworld
+    monster spawn table. They now use `thebackrooms:backrooms_level`, a biome with no
+    spawners, no spawn costs, no carvers and no features.
+  - A `MobSpawnEvent.FinalizeSpawn` guard cancels any non-mod mob that spawns naturally,
+    from a spawner or during chunk generation inside our dimensions, so other mods cannot
+    inject mobs either.
+- The smoke test now also asserts that every level's biome has no monster or creature
+  spawners (52 checks).
+
 ## 1.0.3
 
 - Added the **flashlight**: right-click to switch it on and off. While it is on and held it

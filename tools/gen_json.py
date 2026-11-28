@@ -242,6 +242,31 @@ ZH["advancements.thebackrooms.root.description"] = "在没有门的地方，割�
 files[f"assets/{NS}/lang/en_us.json"] = EN
 files[f"assets/{NS}/lang/zh_cn.json"] = ZH
 
+# ------------------------------------------------------------------ biome
+# One biome for every level: no spawners at all, so nothing natural ever spawns here.
+# The mobs in these dimensions come from LevelSpawner, never from the biome table.
+files[f"data/{NS}/worldgen/biome/backrooms_level.json"] = {
+    "has_precipitation": False,
+    "temperature": 0.8,
+    "downfall": 0.0,
+    "effects": {
+        "fog_color": 12632256,
+        "sky_color": 7907327,
+        "water_color": 4159204,
+        "water_fog_color": 329011,
+        "mood_sound": {
+            "sound": "minecraft:ambient.cave",
+            "tick_delay": 6000,
+            "block_search_extent": 8,
+            "offset": 2.0,
+        },
+    },
+    "spawners": {},
+    "spawn_costs": {},
+    "carvers": {"air": [], "liquid": []},
+    "features": [[], [], [], [], [], [], [], [], [], []],
+}
+
 # ------------------------------------------------------------------ dimensions
 for level_id, style, fixed_time, ambient in LEVELS:
     files[f"data/{NS}/dimension_type/{level_id}.json"] = {
@@ -268,7 +293,7 @@ for level_id, style, fixed_time, ambient in LEVELS:
         "type": f"{NS}:{level_id}",
         "generator": {
             "type": f"{NS}:level",
-            "biome_source": {"type": "minecraft:fixed", "biome": "minecraft:plains"},
+            "biome_source": {"type": "minecraft:fixed", "biome": f"{NS}:backrooms_level"},
             "seed": 0,
             "style": style,
         },

@@ -61,6 +61,15 @@ public final class ModEntities {
                 .build(TheBackrooms.MOD_ID + ":" + name));
     }
 
+    /** True for every entity this mod registers. */
+    public static boolean isModMob(net.minecraft.world.entity.EntityType<?> type) {
+        return type == WANDERER.get() || type == RUNNER.get() || type == SMILER.get()
+                || type == HOUND.get() || type == FACELING.get() || type == DEATHMOTH.get()
+                || type == CRAWLER.get() || type == BEAST.get() || type == HOWLER.get()
+                || type == SKIN_STEALER.get() || type == MEG_OPERATIVE.get()
+                || type == BNTG_TRADER.get();
+    }
+
     public static void onAttributes(EntityAttributeCreationEvent event) {
         event.put(WANDERER.get(), Wanderer.createAttributes().build());
         event.put(RUNNER.get(), Runner.createAttributes().build());

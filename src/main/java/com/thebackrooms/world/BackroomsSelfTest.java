@@ -127,6 +127,14 @@ public final class BackroomsSelfTest {
         BlockState ceiling = level.getBlockState(new BlockPos(0, def.ceilingY(), 0));
         failures += check(def, "ceiling present", !ceiling.isAir());
 
+        net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome =
+                level.getBiome(new BlockPos(0, def.walkY(), 0));
+        boolean noSpawns = biome.value().getMobSettings()
+                .getMobs(net.minecraft.world.entity.MobCategory.MONSTER).isEmpty()
+                && biome.value().getMobSettings()
+                .getMobs(net.minecraft.world.entity.MobCategory.CREATURE).isEmpty();
+        failures += check(def, "biome has no natural spawners", noSpawns);
+
         if (def == Levels.LEVEL_0) {
             failures += check(def, "carpet floor", LevelChunkGenerator.isCarpet(floor));
         }
