@@ -71,6 +71,21 @@ for path in walk(os.path.join(BASE, "blockstates")):
             if target and not os.path.isfile(target):
                 problems.append(f"{os.path.relpath(path, ROOT)}: model {ref} is missing")
 
+# ---- block textures: anything not 16x16 must ship a .mcmeta (animated strip)
+try:
+    from PIL import Image
+    block_dir = os.path.join(BASE, "textures", "block")
+    for name in sorted(os.listdir(block_dir)):
+        if not name.endswith(".png"):
+            continue
+        path = os.path.join(block_dir, name)
+        width, height = Image.open(path).size
+        if (width, height) != (16, 16) and not os.path.isfile(path + ".mcmeta"):
+            problems.append(f"{os.path.relpath(path, ROOT)}: {width}x{height} but has no .mcmeta "
+                            f"(an animation strip will be squashed into every face)")
+except ImportError:
+    print("warning: Pillow not available, skipped texture size checks")
+
 if problems:
     print(f"{len(problems)} problem(s):")
     for problem in problems:

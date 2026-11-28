@@ -3,6 +3,16 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.0.2
+
+- Redrew the reality tear: it is now a dark block split by a single jagged, glowing rift
+  instead of a yellow block speckled with magenta and black. The old design read as a
+  missing texture.
+- The old texture was a 16x64 animation strip with no `.mcmeta`, so Minecraft squashed
+  all four frames into every face. It is a single 16x16 frame now.
+- `tools/check_assets.py` now also fails on any block texture that is not 16x16 without a
+  matching `.mcmeta`.
+
 ## 1.0.1
 
 - Fixed the glowstick light rendering as a purple/black missing-texture cube. It is now a

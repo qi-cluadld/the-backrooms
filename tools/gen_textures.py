@@ -514,6 +514,40 @@ def void_block(base):
     return noise_block(base, 2, 1101, seams=True)
 
 
+
+def reality_tear():
+    """A wound in reality: a dark block split by one jagged, glowing rift.
+
+    Single frame on purpose - a stacked animation strip without a matching .mcmeta
+    gets squashed into every face and reads as a broken texture.
+    """
+    rnd = random.Random(1717)
+    img = new_img((0, 0, 0, 255))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            v = 13 + rnd.uniform(-5, 7)
+            px[x, y] = (clamp(v), clamp(v * 0.94), clamp(v * 0.88), 255)
+    rift = [8, 7, 8, 9, 8, 7, 7, 8, 8, 9, 8, 7, 8, 8, 7, 8]
+    for y, centre in enumerate(rift):
+        for dx in (-2, -1, 0, 1, 2):
+            x = centre + dx
+            if not 0 <= x < 16:
+                continue
+            if dx == 0:
+                px[x, y] = (255, 232, 158, 255)
+            elif abs(dx) == 1:
+                px[x, y] = (206, 152, 58, 255)
+            elif abs(dx) == 2 and rnd.random() < 0.5:
+                px[x, y] = (110, 74, 26, 255)
+    for _ in range(7):
+        x = rnd.choice(rift) + rnd.choice((-3, 3))
+        y = rnd.randrange(16)
+        if 0 <= x < 16:
+            px[x, y] = (255, 244, 200, 255)
+    return img
+
+
 def level_door():
     img = noise_block((54, 52, 58), 5, 1201)
     d = ImageDraw.Draw(img)
@@ -769,7 +803,7 @@ def main():
     save(carpet(damp=True), BLOCKS, "damp_carpet.png")
     save(ceiling_tile(), BLOCKS, "ceiling_tile.png")
     save(lamp(), BLOCKS, "fluorescent_lamp.png")
-    save(glitch_animated(), BLOCKS, "reality_tear.png")
+    save(reality_tear(), BLOCKS, "reality_tear.png")
 
     save(noise_block((150, 150, 148), 8, 500, seams=True), BLOCKS, "concrete_floor.png")
     save(noise_block((164, 164, 160), 7, 501, stripes=8, seams=True), BLOCKS, "concrete_wall.png")
