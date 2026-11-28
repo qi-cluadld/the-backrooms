@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "meg=true": {
+      "model": "thebackrooms:block/outpost_beacon_meg"
+    },
+    "meg=false": {
+      "model": "thebackrooms:block/outpost_beacon_bntg"
+    }
+  }
+}

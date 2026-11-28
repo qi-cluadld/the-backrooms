@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "deeper=true": {
+      "model": "thebackrooms:block/level_door_deep"
+    },
+    "deeper=false": {
+      "model": "thebackrooms:block/level_door_back"
+    }
+  }
+}

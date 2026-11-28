@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_spawns",
+  "biomes": "minecraft:plains",
+  "spawners": [
+    {
+      "type": "thebackrooms:wanderer",
+      "weight": 0,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}
