@@ -1,0 +1,54 @@
+# Changelog
+
+All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
+during the initial build-out; 1.0.0 is the first public release.
+
+## 1.0.0 — first public release
+
+**Levels.** Eight procedurally generated dimensions: Level 0 (yellow rooms), Level 1
+(Habitable Zone warehouse), Level 2 (Pipe Dreams), Level 4 (Abandoned Office), Level 5
+(Terror Hotel), Level 37 (Poolrooms), Level ! (Run For Your Life) and
+Level 9223372036854775807 (The End). Each has its own block palette, ceiling height,
+lighting, wall density, sanity drain and mob table.
+
+**Traversal.** Level doors generated inside walls connect adjacent levels in both
+directions; the rift cutter enters Level 0 from the overworld; the Backrooms Echo
+returns to the overworld from any level; `/backrooms level <id>` jumps for testing.
+
+**Entities.** Twelve: wanderer, runner, smiler, hound, faceling, deathmoth, crawler,
+beast, howler, skin-stealer, M.E.G. operative, B.N.T.G. trader. Each level has a
+weighted spawn table; Level 37 and The End are deliberately empty.
+
+**Organisations.** M.E.G. outposts on Levels 0 and 1 (iron for supplies, three-stage
+contract line ending in the M.E.G. badge) and B.N.T.G. outposts on Levels 2 and 5
+(an echo for a rift cutter). Outposts are marked by faction-coloured beacons that
+summon their trader only when a player is nearby.
+
+**Survival.** Sanity 0–1000 drained per level, modified by light, glowsticks, crouching
+and fire; hallucinations and a vignette as it falls; being "swallowed" to a random spot
+at zero. Almond water, glowsticks, supply crates.
+
+**Licensing.** Released under GPL-3.0-only. Every source file carries a GPL header,
+the licence ships inside the jar, and this repository is the corresponding source.
+
+**Verification.** Headless smoke test (`-Dthebackrooms.selftest=true`) covers all eight
+levels, palettes, level doors, the outpost beacon, and all twelve entity types.
+
+## 0.4.0
+
+- Added the Howler (the wire entity from Level 0) and the M.E.G. / B.N.T.G. outposts
+  with faction beacons and barter trades.
+
+## 0.3.0
+
+- Added eight entity types with per-level spawn tables, models and textures.
+
+## 0.2.0
+
+- Turned the single dimension into eight levels with a parameterised generator
+  (`thebackrooms:level`), level doors and `/backrooms` commands.
+
+## 0.1.0
+
+- Initial scaffold: Level 0 maze generator, sanity capability, rift cutter, almond
+  water, glowsticks, reality tears, and a first wanderer entity.
