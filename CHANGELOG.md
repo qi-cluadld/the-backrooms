@@ -31,6 +31,9 @@ at zero. Almond water, glowsticks, supply crates.
 **Licensing.** Released under GPL-3.0-only. Every source file carries a GPL header,
 the licence ships inside the jar, and this repository is the corresponding source.
 
+**Icon.** One-point-perspective corridor icon (`docs/icon.png`, 512x512, plus a 1024
+source) and a matching 128x128 `logo.png` inside the jar for the mod list.
+
 **Verification.** Headless smoke test (`-Dthebackrooms.selftest=true`) covers all eight
 levels, palettes, level doors, the outpost beacon, and all twelve entity types.
 

@@ -1,5 +1,7 @@
 # The Backrooms · 后室
 
+<img src="docs/icon.png" width="120" align="right" alt="The Backrooms icon">
+
 一个 Minecraft **1.20.1 Forge** 模组：在世界里割开一道裂缝，掉进后室，一层一层往下走。
 八层、十二种实体、两个组织、一条三段的委托任务线。**1.0.0 正式版。**
 
@@ -147,12 +149,14 @@ src/main/resources/
   data/thebackrooms/dimension*/    8 组维度 JSON
   data/thebackrooms/recipes/       合成表
   assets/thebackrooms/             贴图、模型、中英文语言文件
+  logo.png                         模组列表图标（128×128，与 docs/icon.png 同源）
 tools/
   gen_textures.py                  全部像素贴图（方块 + 实体 + logo）
   gen_json.py                      全部 blockstate / model / lang / 维度 JSON
   render_map.py                    Level 0 俯视预览
   render_levels.py                 各层调色板总览
   render_mobs.py                   怪物贴图一览
+  render_icon.py                   模组图标（单点透视走廊）
 ```
 
 ## 已知限制
