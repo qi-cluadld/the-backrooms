@@ -5,7 +5,7 @@
 一个 Minecraft **1.20.1 Forge** 模组：在世界里割开一道裂缝，掉进后室，一层一层往下走。
 八层、十二种实体、两个组织、一条三段的委托任务线。**1.0.0 正式版。**
 
-**成品：`dist/thebackrooms-1.0.2.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
+**成品：`dist/thebackrooms-1.0.3.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
 
 **许可证：GPL-3.0-only**（GNU General Public License v3.0）。协议全文见 [LICENSE](LICENSE)，也打包在 jar 根目录里。
 
@@ -86,6 +86,7 @@
 - **后室回响**：末影珍珠 + 荧石粉 + 紫水晶碎片
 - **杏仁水**：水瓶 + 糖 ×2（回 4 血 + 400 理智）
 - **荧光棒**：荧石粉 + 玻璃瓶 + 荧光墨囊（一次 2 根）
+- **手电筒**：铁锭 + 玻璃 + 荧石粉 + 红石；右键开关，开着时提供夜视并消耗耐久
 - **补给箱**（Level 1 生成）：破坏后随机掉落杏仁水/荧光棒/回响/面包/铁锭/腐肉
 - 腐烂的肉 → 皮革（熔炉）
 
@@ -98,7 +99,7 @@ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot"
 .\gradlew.bat build
 ```
 
-产物：`build/libs/thebackrooms-1.0.2.jar`（已 reobf）。
+产物：`build/libs/thebackrooms-1.0.3.jar`（已 reobf）。
 
 ```powershell
 .\gradlew.bat runClient

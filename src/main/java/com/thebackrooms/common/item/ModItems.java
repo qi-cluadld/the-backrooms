@@ -75,6 +75,9 @@ public final class ModItems {
     public static final RegistryObject<Item> ALMOND_WATER = ITEMS.register("almond_water",
             () -> new AlmondWaterItem(new Item.Properties().stacksTo(16)));
 
+    public static final RegistryObject<Item> FLASHLIGHT = ITEMS.register("flashlight",
+            () -> new FlashlightItem(new Item.Properties().stacksTo(1).durability(240)));
+
     public static final RegistryObject<Item> GLOWSTICK = ITEMS.register("glowstick",
             () -> new GlowstickItem(new Item.Properties().stacksTo(16)));
 

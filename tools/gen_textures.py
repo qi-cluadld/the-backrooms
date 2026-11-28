@@ -774,6 +774,32 @@ def glowstick_light_tex():
     return img
 
 
+def flashlight():
+    """A chunky handheld torch pointing up-right, with a bright lens."""
+    img = new_img()
+    d = ImageDraw.Draw(img)
+    body = (58, 58, 64, 255)
+    body_light = (92, 92, 100, 255)
+    grip = (36, 36, 40, 255)
+    lens = (250, 240, 190, 255)
+    glow = (255, 252, 224, 255)
+
+    # handle (bottom-left) up to the head
+    d.polygon([(3, 13), (5, 15), (9, 11), (7, 9)], fill=body, outline=grip)
+    d.polygon([(4, 13), (5, 14), (9, 10), (8, 9)], fill=body_light)
+    # head
+    d.polygon([(8, 9), (10, 11), (14, 7), (12, 5)], fill=body, outline=grip)
+    # lens face
+    d.polygon([(12, 5), (14, 7), (15, 6), (13, 4)], fill=lens, outline=glow)
+    d.point((13, 5), fill=glow)
+    # switch
+    d.rectangle([5, 11, 6, 11], fill=(210, 60, 50, 255))
+    # beam hint
+    for (x, y) in ((15, 4), (14, 3), (15, 3)):
+        img.putpixel((x, y), (255, 250, 210, 120))
+    return img
+
+
 def logo():
     """128x128 mod logo in the wallpaper palette."""
     img = Image.new("RGBA", (128, 128), (198, 178, 74, 255))
@@ -826,6 +852,7 @@ def main():
 
     save(almond_water(), ITEMS, "almond_water.png")
     save(glowstick(), ITEMS, "glowstick.png")
+    save(flashlight(), ITEMS, "flashlight.png")
     save(backrooms_echo(), ITEMS, "backrooms_echo.png")
     save(rift_cutter(), ITEMS, "rift_cutter.png")
     save(spawn_egg(), ITEMS, "wanderer_spawn_egg.png")

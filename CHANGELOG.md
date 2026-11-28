@@ -3,6 +3,12 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.0.3
+
+- Added the **flashlight**: right-click to switch it on and off. While it is on and held it
+  grants night vision and drains battery (durability). Crafted from iron, glass, glowstone
+  dust and redstone; also found in supply crates.
+
 ## 1.0.2
 
 - Redrew the reality tear: it is now a dark block split by a single jagged, glowing rift

@@ -46,7 +46,8 @@ public class SupplyCrateBlock extends Block {
         for (int i = 0; i < rolls; i++) {
             switch (random.nextInt(7)) {
                 case 0, 1 -> drops.add(new ItemStack(ModItems.ALMOND_WATER.get(), 1 + random.nextInt(2)));
-                case 2 -> drops.add(new ItemStack(ModItems.GLOWSTICK.get(), 1 + random.nextInt(3)));
+                case 2 -> drops.add(new ItemStack(random.nextInt(4) == 0
+                        ? ModItems.FLASHLIGHT.get() : ModItems.GLOWSTICK.get(), 1 + random.nextInt(3)));
                 case 3 -> drops.add(new ItemStack(ModItems.BACKROOMS_ECHO.get()));
                 case 4 -> drops.add(new ItemStack(net.minecraft.world.item.Items.BREAD, 1 + random.nextInt(2)));
                 case 5 -> drops.add(new ItemStack(net.minecraft.world.item.Items.IRON_INGOT));

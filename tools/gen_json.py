@@ -76,7 +76,7 @@ for suffix in ["deep", "back"]:
         "parent": "minecraft:block/cube_all", "textures": {"all": f"{NS}:block/level_door"}}
 
 # item sprites
-for item in ["almond_water", "glowstick", "backrooms_echo", "rift_cutter",
+for item in ["almond_water", "glowstick", "flashlight", "backrooms_echo", "rift_cutter",
              "wanderer_spawn_egg", "runner_spawn_egg", "meg_badge"]:
     files[f"assets/{NS}/models/item/{item}.json"] = {
         "parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{item}"}}
@@ -124,12 +124,14 @@ LEVELS_ZH = {
 }
 
 ITEMS_EN = {
-    "almond_water": "Almond Water", "glowstick": "Glowstick", "backrooms_echo": "Backrooms Echo",
+    "almond_water": "Almond Water", "glowstick": "Glowstick", "flashlight": "Flashlight",
+    "backrooms_echo": "Backrooms Echo",
     "rift_cutter": "Rift Cutter", "wanderer_spawn_egg": "Wanderer Spawn Egg",
     "runner_spawn_egg": "Runner Spawn Egg", "meg_badge": "M.E.G. Badge",
 }
 ITEMS_ZH = {
-    "almond_water": "杏仁水", "glowstick": "荧光棒", "backrooms_echo": "后室回响",
+    "almond_water": "杏仁水", "glowstick": "荧光棒", "flashlight": "手电筒",
+    "backrooms_echo": "后室回响",
     "rift_cutter": "现实切割器", "wanderer_spawn_egg": "游荡者刷怪蛋",
     "runner_spawn_egg": "奔逃者刷怪蛋", "meg_badge": "M.E.G. 徽章",
 }
@@ -197,6 +199,11 @@ def build_lang(blocks, items, levels, messages):
     lang["tooltip.thebackrooms.rift_cutter"] = "Cuts a door where there is none."
     lang["tooltip.thebackrooms.rift_cutter_uses"] = "Uses left: one door, both ways."
     lang["tooltip.thebackrooms.echo"] = "A recording of where you came from."
+    lang["tooltip.thebackrooms.flashlight"] = "Right-click to switch the beam on."
+    lang["tooltip.thebackrooms.flashlight_on"] = "On. The battery is draining."
+    lang["tooltip.thebackrooms.flashlight_off"] = "Off."
+    lang["message.thebackrooms.flashlight_on"] = "Flashlight on."
+    lang["message.thebackrooms.flashlight_off"] = "Flashlight off."
     lang["tooltip.thebackrooms.meg_badge"] = "Property of the Major Explorer Group. You are owed a favour."
     lang["advancements.thebackrooms.root.title"] = "The Backrooms"
     lang["advancements.thebackrooms.root.description"] = "Cut a door where there is none."
@@ -223,6 +230,11 @@ ZH["tooltip.thebackrooms.glowstick"] = "掰一下，丢出去，它就会亮。�
 ZH["tooltip.thebackrooms.rift_cutter"] = "在没有门的地方，割开一道门。"
 ZH["tooltip.thebackrooms.rift_cutter_uses"] = "每次使用消耗一次耐久，来去都算。"
 ZH["tooltip.thebackrooms.echo"] = "一段关于你从哪来的录音。"
+ZH["tooltip.thebackrooms.flashlight"] = "右键开关手电。"
+ZH["tooltip.thebackrooms.flashlight_on"] = "已开启。电池在消耗。"
+ZH["tooltip.thebackrooms.flashlight_off"] = "已关闭。"
+ZH["message.thebackrooms.flashlight_on"] = "手电筒：开"
+ZH["message.thebackrooms.flashlight_off"] = "手电筒：关"
 ZH["tooltip.thebackrooms.meg_badge"] = "M.E.G.（Major Explorer Group）的财产。你有一份人情没领。"
 ZH["advancements.thebackrooms.root.title"] = "后室"
 ZH["advancements.thebackrooms.root.description"] = "在没有门的地方，割开一道门。"
@@ -287,6 +299,12 @@ files[f"data/{NS}/recipes/glowstick.json"] = {
     "ingredients": [{"item": "minecraft:glowstone_dust"}, {"item": "minecraft:glass_bottle"},
                     {"item": "minecraft:glow_ink_sac"}],
     "result": {"item": f"{NS}:glowstick", "count": 2},
+}
+files[f"data/{NS}/recipes/flashlight.json"] = {
+    "type": "minecraft:crafting_shapeless", "category": "equipment",
+    "ingredients": [{"item": "minecraft:iron_ingot"}, {"item": "minecraft:glass"},
+                    {"item": "minecraft:glowstone_dust"}, {"item": "minecraft:redstone"}],
+    "result": {"item": f"{NS}:flashlight"},
 }
 files[f"data/{NS}/recipes/leather_from_rotten_flesh.json"] = {
     "type": "minecraft:smelting", "category": "misc",

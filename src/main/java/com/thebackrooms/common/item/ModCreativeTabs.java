@@ -37,6 +37,7 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.RIFT_CUTTER.get());
                         output.accept(ModItems.BACKROOMS_ECHO.get());
                         output.accept(ModItems.ALMOND_WATER.get());
+                        output.accept(ModItems.FLASHLIGHT.get());
                         output.accept(ModItems.GLOWSTICK.get());
                         output.accept(ModItems.WANDERER_SPAWN_EGG.get());
                         output.accept(ModItems.RUNNER_SPAWN_EGG.get());
