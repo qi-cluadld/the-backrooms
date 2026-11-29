@@ -47,6 +47,7 @@ public final class BackroomsOverlay {
         if (event.phase != TickEvent.Phase.END) {
             return;
         }
+        BackroomsClientState.tickGlitch();
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
         if (player == null || minecraft.level == null || !BackroomsWorld.isInside(minecraft.level)) {
@@ -100,14 +101,17 @@ public final class BackroomsOverlay {
         if (player == null || minecraft.options.hideGui) {
             return;
         }
+        int width = minecraft.getWindow().getGuiScaledWidth();
+        int height = minecraft.getWindow().getGuiScaledHeight();
+        GuiGraphics graphics = event.getGuiGraphics();
+
+        drawNoclip(graphics, width, height);
+
         float madness = BackroomsClientState.madness();
         if (madness < 0.35F) {
             return;
         }
         float strength = Mth.clamp((madness - 0.35F) / 0.65F, 0.0F, 1.0F);
-        int width = minecraft.getWindow().getGuiScaledWidth();
-        int height = minecraft.getWindow().getGuiScaledHeight();
-        GuiGraphics graphics = event.getGuiGraphics();
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -126,6 +130,46 @@ public final class BackroomsOverlay {
         if (madness > 0.7F) {
             int a = (int) (26 * ((madness - 0.7F) / 0.3F));
             graphics.fill(0, 0, width, height, (a << 24) | 0x009A7A10);
+        }
+        RenderSystem.disableBlend();
+    }
+
+    /**
+     * The warning before you are pulled out of the world: the edges go sick yellow,
+     * a scan line crawls over everything, and the last few ticks are just flat yellow.
+     */
+    private void drawNoclip(GuiGraphics graphics, int width, int height) {
+        int ticks = BackroomsClientState.glitchTicks();
+        if (ticks <= 0) {
+            return;
+        }
+        float progress = Mth.clamp(1.0F - ticks / 70.0F, 0.0F, 1.0F);
+
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionColorShader);
+
+        int band = (int) (height * (0.05F + 0.25F * progress));
+        int alpha = (int) (40 + 170 * progress);
+        for (int i = 0; i < band; i++) {
+            float t = i / (float) band;
+            int a = Mth.clamp((int) (alpha * (1.0F - t)), 0, 255);
+            int color = (a << 24) | 0x00A88F2A;
+            graphics.fill(0, i, width, i + 1, color);
+            graphics.fill(0, height - 1 - i, width, height - i, color);
+            graphics.fill(i, 0, i + 1, height, color);
+            graphics.fill(width - 1 - i, 0, width - i, height, color);
+        }
+
+        int y = (int) ((System.currentTimeMillis() / 9) % height);
+        int scan = (int) (30 + 90 * progress);
+        graphics.fill(0, y, width, y + 2, (scan << 24) | 0x00E8D77A);
+        int y2 = (y + height / 2) % height;
+        graphics.fill(0, y2, width, y2 + 1, ((scan / 2) << 24) | 0x00E8D77A);
+
+        if (ticks < 10) {
+            int flash = (int) (200 * (1.0F - ticks / 10.0F));
+            graphics.fill(0, 0, width, height, (flash << 24) | 0x00B79420);
         }
         RenderSystem.disableBlend();
     }

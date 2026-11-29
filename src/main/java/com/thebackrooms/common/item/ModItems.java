@@ -87,7 +87,7 @@ public final class ModItems {
             () -> new BackroomsEchoItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     public static final RegistryObject<Item> RIFT_CUTTER = ITEMS.register("rift_cutter",
-            () -> new RiftCutterItem(new Item.Properties().stacksTo(1).durability(24).rarity(Rarity.RARE)));
+            () -> new RiftCutterItem(new Item.Properties().stacksTo(1).durability(8).rarity(Rarity.RARE)));
 
     public static final RegistryObject<Item> WANDERER_SPAWN_EGG = ITEMS.register("wanderer_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.WANDERER, 0x26262C, 0x96F0FF, new Item.Properties()));

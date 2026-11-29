@@ -155,11 +155,17 @@ ITEMS_ZH = {
 }
 
 MESSAGES_EN = {
-    "entered": "You cut through. The carpet smells like rain that never fell.",
+    "entered": "You clip out. The wallpaper smells like rain that never fell.",
+    "noclip": "Reality let go. You did not even get to scream.",
     "escaped": "The tear spits you back out. The sun is too loud.",
     "almond": "It tastes like almonds if you don't think about it.",
     "lost": "You blink and the room is different. You don't know how far you walked.",
     "echo_outside": "There is nothing to echo back to out here.",
+    "cutter_outside": "Reality is too thick here. It will not cut.",
+    "cutter_blocked": "There is nowhere to put the blade.",
+    "cutter_tear": "The wall splits. The tear is breathing outward.",
+    "anchor_on": "You nail yourself back to reality.",
+    "anchor_off": "The nail slips.",
     "glowstick_blocked": "Something is in the way.",
     "no_dimension": "Level %s failed to load. Check the data pack.",
     "meg_hint": "\"Iron buys clean water. That is the whole deal.\" — M.E.G. operative",
@@ -172,11 +178,17 @@ MESSAGES_EN = {
     "meg_done": "You have done every contract M.E.G. has for you.",
 }
 MESSAGES_ZH = {
-    "entered": "你割穿了现实。地毯闻起来像一场从未下过的雨。",
+    "entered": "你被卡了出去。墙纸的味道像一场从未下过的雨。",
+    "noclip": "现实松手了。你甚至没来得及喊。",
     "escaped": "裂缝把你吐了出来。阳光太吵了。",
     "almond": "只要不去细想，它尝起来就是杏仁味。",
     "lost": "你眨了眨眼，房间就不一样了。你不知道自己走了多远。",
     "echo_outside": "这里没有任何东西可以回响。",
+    "cutter_outside": "这里的现实太厚，割不开。",
+    "cutter_blocked": "没有能下刀的地方。",
+    "cutter_tear": "墙裂开了。裂缝在往前呼吸。",
+    "anchor_on": "你把自己钉回了现实。",
+    "anchor_off": "钉子松了。",
     "glowstick_blocked": "那里被什么东西挡住了。",
     "no_dimension": "层级 %s 加载失败，请检查数据包。",
     "meg_hint": "“铁锭换干净的水，就这一条规矩。”——M.E.G. 干员",
@@ -214,17 +226,19 @@ def build_lang(blocks, items, levels, messages):
     for key, value in messages.items():
         lang[f"message.thebackrooms.{key}"] = value
     lang["tooltip.thebackrooms.glowstick"] = "Snap, drop, glow. Dark is not empty."
-    lang["tooltip.thebackrooms.rift_cutter"] = "Cuts a door where there is none."
-    lang["tooltip.thebackrooms.rift_cutter_uses"] = "Uses left: one door, both ways."
+    lang["tooltip.thebackrooms.rift_cutter"] = "M.E.G. issue: opens a way back out, if you are already inside."
+    lang["tooltip.thebackrooms.rift_cutter_uses"] = "Reality in the overworld is too thick. 8 cuts."
     lang["tooltip.thebackrooms.echo"] = "A recording of where you came from."
     lang["tooltip.thebackrooms.flashlight"] = "Right-click to switch the beam on."
     lang["tooltip.thebackrooms.flashlight_on"] = "On. The battery is draining."
     lang["tooltip.thebackrooms.flashlight_off"] = "Off."
     lang["message.thebackrooms.flashlight_on"] = "Flashlight on."
     lang["message.thebackrooms.flashlight_off"] = "Flashlight off."
+    lang["message.thebackrooms.poolrooms_dusk"] = "The light turns red. The water stops being water."
+    lang["message.thebackrooms.poolrooms_dawn"] = "The red drains away. The pools are calm again."
     lang["tooltip.thebackrooms.meg_badge"] = "Property of the Major Explorer Group. You are owed a favour."
     lang["advancements.thebackrooms.root.title"] = "The Backrooms"
-    lang["advancements.thebackrooms.root.description"] = "Cut a door where there is none."
+    lang["advancements.thebackrooms.root.description"] = "Reality let go. You did not get a choice."
     return lang
 
 EN = build_lang(BLOCKS_EN, ITEMS_EN, LEVELS_EN, MESSAGES_EN)
@@ -245,8 +259,8 @@ ZH.update({
     "entity.thebackrooms.skin_stealer": "窃皮者",
 })
 ZH["tooltip.thebackrooms.glowstick"] = "掰一下，丢出去，它就会亮。黑暗并不是空的。"
-ZH["tooltip.thebackrooms.rift_cutter"] = "在没有门的地方，割开一道门。"
-ZH["tooltip.thebackrooms.rift_cutter_uses"] = "每次使用消耗一次耐久，来去都算。"
+ZH["tooltip.thebackrooms.rift_cutter"] = "M.E.G. 制式装备：只能在层级里撕开一道回去的裂缝。"
+ZH["tooltip.thebackrooms.rift_cutter_uses"] = "主世界里的现实太厚。耐久 8 次。"
 ZH["tooltip.thebackrooms.echo"] = "一段关于你从哪来的录音。"
 ZH["tooltip.thebackrooms.flashlight"] = "右键开关手电。"
 ZH["tooltip.thebackrooms.flashlight_on"] = "已开启。电池在消耗。"
@@ -257,7 +271,7 @@ ZH["message.thebackrooms.poolrooms_dusk"] = "光变成了红色。水不再是�
 ZH["message.thebackrooms.poolrooms_dawn"] = "红色退去，池水重新平静下来。"
 ZH["tooltip.thebackrooms.meg_badge"] = "M.E.G.（Major Explorer Group）的财产。你有一份人情没领。"
 ZH["advancements.thebackrooms.root.title"] = "后室"
-ZH["advancements.thebackrooms.root.description"] = "在没有门的地方，割开一道门。"
+ZH["advancements.thebackrooms.root.description"] = "现实松开了手。你没有选择。"
 
 files[f"assets/{NS}/lang/en_us.json"] = EN
 files[f"assets/{NS}/lang/zh_cn.json"] = ZH
@@ -320,19 +334,8 @@ for level_id, style, fixed_time, ambient, skylight, ceiling in LEVELS:
     }
 
 # ------------------------------------------------------------------ recipes
-files[f"data/{NS}/recipes/rift_cutter.json"] = {
-    "type": "minecraft:crafting_shaped", "category": "equipment",
-    "pattern": ["  I", " I ", "G F"],
-    "key": {"I": {"item": "minecraft:iron_ingot"}, "G": {"item": "minecraft:glowstone_dust"},
-            "F": {"item": "minecraft:flint"}},
-    "result": {"item": f"{NS}:rift_cutter"},
-}
-files[f"data/{NS}/recipes/backrooms_echo.json"] = {
-    "type": "minecraft:crafting_shapeless", "category": "misc",
-    "ingredients": [{"item": "minecraft:ender_pearl"}, {"item": "minecraft:glowstone_dust"},
-                    {"item": "minecraft:amethyst_shard"}],
-    "result": {"item": f"{NS}:backrooms_echo"},
-}
+# No rift cutter and no echo recipe: the Backrooms cannot be entered on purpose, and
+# the only way out has to be found inside. Both items are M.E.G./B.N.T.G. gear.
 files[f"data/{NS}/recipes/almond_water.json"] = {
     "type": "minecraft:crafting_shapeless", "category": "misc",
     "ingredients": [{"item": "minecraft:potion", "nbt": "{Potion:\"minecraft:water\"}"},
@@ -358,16 +361,20 @@ files[f"data/{NS}/recipes/leather_from_rotten_flesh.json"] = {
 }
 
 # ------------------------------------------------------------------ advancement
+# Fires the first time reality pulls someone into Level 0: the "you are not in Kansas
+# any more" beat, and the only in-game hint that the pull is not something you craft.
 files[f"data/{NS}/advancements/root.json"] = {
     "display": {
-        "icon": {"item": f"{NS}:rift_cutter"},
+        "icon": {"item": f"{NS}:yellow_wallpaper"},
         "title": {"translate": "advancements.thebackrooms.root.title"},
         "description": {"translate": "advancements.thebackrooms.root.description"},
         "frame": "task", "show_toast": True, "announce_to_chat": False,
         "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
     },
-    "criteria": {"has_cutter": {"trigger": "minecraft:inventory_changed",
-                                "conditions": {"items": [{"items": [f"{NS}:rift_cutter"]}]}}},
+    "criteria": {"pulled_in": {
+        "trigger": "minecraft:changed_dimension",
+        "conditions": {"to": f"{NS}:level_0"},
+    }},
 }
 
 

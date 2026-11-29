@@ -46,5 +46,10 @@ public final class BackroomsNetwork {
                 .decoder(PoolroomsEventMessage::decode)
                 .consumerMainThread(PoolroomsEventMessage::handle)
                 .add();
+        CHANNEL.messageBuilder(NoclipGlitchMessage.class, 2, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(NoclipGlitchMessage::encode)
+                .decoder(NoclipGlitchMessage::decode)
+                .consumerMainThread(NoclipGlitchMessage::handle)
+                .add();
     }
 }

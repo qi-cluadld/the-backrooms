@@ -38,6 +38,18 @@ public final class BackroomsCommands {
                         .requires(source -> source.hasPermission(2))
                         .then(Commands.literal("list")
                                 .executes(context -> list(context.getSource())))
+                        .then(Commands.literal("anchor")
+                                .executes(context -> {
+                                    if (!(context.getSource().getEntity() instanceof ServerPlayer player)) {
+                                        context.getSource().sendFailure(Component.literal("Run this as a player."));
+                                        return 0;
+                                    }
+                                    boolean anchored = NoclipEvent.toggleAnchor(player);
+                                    context.getSource().sendSuccess(() -> Component.translatable(
+                                            anchored ? "message.thebackrooms.anchor_on"
+                                                    : "message.thebackrooms.anchor_off"), false);
+                                    return 1;
+                                }))
                         .then(Commands.literal("level")
                                 .then(Commands.argument("id", ResourceLocationArgument.id())
                                         .executes(context -> {

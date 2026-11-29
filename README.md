@@ -2,10 +2,10 @@
 
 <img src="docs/icon.png" width="120" align="right" alt="The Backrooms icon">
 
-一个 Minecraft **1.20.1 Forge** 模组：在世界里割开一道裂缝，掉进后室，一层一层往下走。
+一个 Minecraft **1.20.1 Forge** 模组：现实偶尔会松手，把你扔进后室，一层一层往下走。
 **十四层**、十二种实体、两个组织、一条三段的委托任务线。
 
-**成品：`dist/thebackrooms-1.1.0.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
+**成品：`dist/thebackrooms-1.2.0.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
 
 **许可证：GPL-3.0-only**（GNU General Public License v3.0）。协议全文见 [LICENSE](LICENSE)，也打包在 jar 根目录里。
 
@@ -73,12 +73,32 @@
 
 **靠近怪会额外掉理智**：8 格内有笑脸/猎犬/爬行者/野兽，每秒额外 -1~3，并伴随心跳声。
 
+## 怎么进去
+
+**没有"开门"的配方。** 里面也一样：没有一条你自己走出来的路。
+
+- 在**全黑**的地方待着（光照 ≤3、看不见天空）、**持续挤着墙疾跑**、或者**卡在方块里**，都会累积"脱离度"
+- 脱离度满了以后，屏幕边缘泛黄、声场变闷、心跳加快，大约 3.5 秒——**拦不住**。然后你人就在 Level 0 了
+- **第一次一定会发生**（阈值低）；之后阈值高得多、时机随机，可能几十小时都遇不上第二次
+- 掉进虚空也会被接住，不会摔死
+- 落点是按 UUID 算的固定位置，同一层每次回来都是老地方，且不会刷在墙里
+- 回主世界后有 **5 分钟**的"钉住"时间，不会被立刻再卷进去
+
+管理员/建造者：`/backrooms anchor` 把自己钉在现实里，不再被卷走；`/backrooms level level_0` 可直接过去。
+
+## 怎么出去
+
+出去比进去难得多。
+
+- **现实切割器**：M.E.G. 制式装备，**只在层级里有效**（主世界用会提示"现实太厚"），8 次耐久。用一次在面前撕开一道**现实裂缝**，右键裂缝回主世界
+- **后室回响**：任何层级直接回主世界，30 秒冷却。只能从补给箱里捡
+- 两者都**没有合成表**——进来时两手空空，就不该有回去的钥匙。来源是 M.E.G. 第 2 号委托、B.N.T.G. 商人（回响换切割器）和补给箱
+- 回主世界落在你的重生点（没设床就是世界出生点）
+
 ## 层与层之间
 
 - **层级门**：生成在墙体里，1×2，自发光。`deeper` 门进下一层（终点之后回到 Level 0），另一面回上一层。每段墙 4–10% 概率，需要找。
-- **切割器**：主世界 → Level 0，落脚点留下"现实裂缝"用于回主世界。
-- **后室回响**：任何一层回主世界（30 秒冷却）。
-- **`/backrooms`**（OP）：`list` / `level level_37` / `sanity get|set`。
+- **`/backrooms`**（OP）：`list` / `level level_37` / `sanity get|set` / `anchor`。
 
 ## 理智系统
 
@@ -88,8 +108,8 @@
 
 ## 物品与合成
 
-- **现实切割器**：铁锭 ×2 + 荧石粉 + 燧石（`"  I"," I ","G F"`），24 耐久
-- **后室回响**：末影珍珠 + 荧石粉 + 紫水晶碎片
+- **现实切割器**：**没有合成表**。后室里用，撕开一道回主世界的裂缝，8 耐久（M.E.G. 第 2 号委托 / B.N.T.G. 商人）
+- **后室回响**：**没有合成表**。层级里直接回主世界，30 秒冷却（补给箱）
 - **杏仁水**：水瓶 + 糖 ×2（回 4 血 + 400 理智）
 - **荧光棒**：荧石粉 + 玻璃瓶 + 荧光墨囊（一次 2 根）
 - **手电筒**：铁锭 + 玻璃 + 荧石粉 + 红石；右键开关，开着时提供夜视并消耗耐久
@@ -105,7 +125,7 @@ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot"
 .\gradlew.bat build
 ```
 
-产物：`build/libs/thebackrooms-1.1.0.jar`（已 reobf）。
+产物：`build/libs/thebackrooms-1.2.0.jar`（已 reobf）。
 
 ```powershell
 .\gradlew.bat runClient
@@ -119,8 +139,8 @@ $env:JAVA_TOOL_OPTIONS = "-Dthebackrooms.selftest=true -Dthebackrooms.selftest.e
 .\gradlew.bat runServer -x downloadAssets
 ```
 
-依次加载 8 个维度、每层生成 3 个区块、检查调色板/天花板/层级门，再检查 8 种实体能否构造与刷新表。
-最近一次：**44 项检查全部通过**（`SELFTEST OK: 8 levels generated correctly`，0 失败）。
+依次加载 14 个维度、每层生成 3 个区块、检查调色板/天花板/层级门/生物群系刷新表，再检查 12 种实体能否构造与刷新表。
+最近一次：**全部通过**（`SELFTEST OK: 14 levels generated correctly`，0 失败，83 项检查）。
 
 ### 构建环境（重要）
 
@@ -140,20 +160,21 @@ src/main/java/com/thebackrooms/
     SanityEvents.java              按层流失、靠近怪物额外流失、幻觉、归零传送
     block/                         24 个方块（层级门、补给箱、各层调色板）
     item/                          切割器、回响、杏仁水、荧光棒、刷怪蛋
-    entity/                        8 种实体 + LevelMobs 加权表 + LevelSpawner
+    entity/                        12 种实体 + LevelMobs 加权表 + LevelSpawner
   world/
-    Levels.java / LevelDef.java    8 层定义与顺序
+    Levels.java / LevelDef.java    14 层定义与顺序
     LevelChunkGenerator.java       参数化生成器（Codec "thebackrooms:level"）
     LevelShape.java                每层"某坐标是什么方块"
     shapes/                        GridShape / OfficeShape / PoolShape / RunShape / EndShape / Shapes
     LevelTravel.java               层间传送、门、安全落点
-    BackroomsTravel.java           主世界 ↔ Level 0
+    NoclipEvent.java              卡出（被卷进后室）的触发与预警
+    BackroomsTravel.java           回主世界（只出不进）
     BackroomsCommands.java         /backrooms
     BackroomsSelfTest.java         无头冒烟测试
   client/                          实体模型与渲染器、HUD 黑边、环境音
-  network/                         理智同步包
+  network/                         理智 / 红黄昏 / 卡出预警同步包
 src/main/resources/
-  data/thebackrooms/dimension*/    8 组维度 JSON
+  data/thebackrooms/dimension*/    14 组维度 JSON
   data/thebackrooms/recipes/       合成表
   assets/thebackrooms/             贴图、模型、中英文语言文件
   logo.png                         模组列表图标（128×128，与 docs/icon.png 同源）
@@ -172,7 +193,7 @@ tools/
   都只通过了编译；首次 `runClient` 如有紫黑方块或缺模型，把日志发我。
 - 怪物贴图的 UV 是手工对位，可能有个别面错位（尤其猎犬/死亡蛾的自定义模型）。
 - 原作的 Clump、Wretch、Partygoers、Death Rat 等尚未实现；目前 12 种实体 + 2 个组织 + 1 条委托线。
-- 版本号是 1.0.0，但**客户端渲染仍未实机验证**（见下）。
+- 进入方式是随机的（黑处待久 / 挤墙 / 掉虚空）；想主动测试用 `/backrooms level level_0`，想不被卷走用 `/backrooms anchor`。
 - 组织还没有声望/阵营关系，委托奖励是一次性的（每个存档只能各领一遍）。
 - Level 37 的水是原版水（会流动），1 格深。
 
@@ -191,4 +212,4 @@ tools/
 1. 客户端实机调试渲染（最需要）；
 2. 更多原作实体：Clump、Wretch、Partygoers、Death Rat；
 3. 组织任务线（M.E.G. 委托/声望）、专属音效与每层 BGM；
-4. 更多层级：Level 3 发电站 / 6 关灯 / 9 郊区 / The Hub。
+4. 更多层级：Level 27 / 33 / 94 / Level 0.1。

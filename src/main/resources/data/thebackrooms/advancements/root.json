@@ -1,7 +1,7 @@
 {
   "display": {
     "icon": {
-      "item": "thebackrooms:rift_cutter"
+      "item": "thebackrooms:yellow_wallpaper"
     },
     "title": {
       "translate": "advancements.thebackrooms.root.title"
@@ -15,16 +15,10 @@
     "background": "minecraft:textures/gui/advancements/backgrounds/stone.png"
   },
   "criteria": {
-    "has_cutter": {
-      "trigger": "minecraft:inventory_changed",
+    "pulled_in": {
+      "trigger": "minecraft:changed_dimension",
       "conditions": {
-        "items": [
-          {
-            "items": [
-              "thebackrooms:rift_cutter"
-            ]
-          }
-        ]
+        "to": "thebackrooms:level_0"
       }
     }
   }

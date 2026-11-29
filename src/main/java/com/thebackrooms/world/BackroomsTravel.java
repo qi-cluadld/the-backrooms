@@ -17,20 +17,15 @@
 
 package com.thebackrooms.world;
 
-import com.thebackrooms.common.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 
-/** Overworld <-> Backrooms: the rift cutter takes you to Level 0 and back. */
+/** Overworld <-> Backrooms: only the way back is walkable. */
 public final class BackroomsTravel {
     private BackroomsTravel() {
-    }
-
-    public static boolean enter(ServerPlayer player) {
-        return LevelTravel.enter(player, Levels.LEVEL_0);
     }
 
     public static boolean escapeToOverworld(ServerPlayer player) {
@@ -45,19 +40,9 @@ public final class BackroomsTravel {
                     player.getYRot(), player.getXRot());
         }
         player.setDeltaMovement(0, 0, 0);
+        NoclipEvent.markEscaped(player);
         player.sendSystemMessage(Component.translatable("message.thebackrooms.escaped")
                 .withStyle(net.minecraft.ChatFormatting.GOLD));
         return true;
-    }
-
-    /** Drops the reality tear at the player's feet when they land in Level 0. */
-    public static void leaveTear(ServerPlayer player) {
-        if (!(player.level() instanceof ServerLevel level)) {
-            return;
-        }
-        BlockPos tear = player.blockPosition().offset(0, 0, 1);
-        if (level.isEmptyBlock(tear)) {
-            level.setBlockAndUpdate(tear, ModBlocks.REALITY_TEAR.get().defaultBlockState());
-        }
     }
 }

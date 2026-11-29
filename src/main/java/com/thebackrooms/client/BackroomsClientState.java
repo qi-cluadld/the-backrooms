@@ -23,6 +23,7 @@ import com.thebackrooms.common.Sanity;
 public final class BackroomsClientState {
     private static int sanity = Sanity.MAX;
     private static boolean redDusk;
+    private static int glitch;
 
     private BackroomsClientState() {
     }
@@ -41,6 +42,21 @@ public final class BackroomsClientState {
 
     public static boolean isRedDusk() {
         return redDusk;
+    }
+
+    /** Ticks left until reality finishes letting go. 0 means nothing is happening. */
+    public static int glitchTicks() {
+        return glitch;
+    }
+
+    public static void setGlitch(int ticks) {
+        glitch = Math.max(0, ticks);
+    }
+
+    public static void tickGlitch() {
+        if (glitch > 0) {
+            glitch--;
+        }
     }
 
     /** 0.0 (lucid) .. 1.0 (gone). */

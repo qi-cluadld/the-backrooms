@@ -3,6 +3,25 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.2.0 — you do not get to choose
+
+- **The Backrooms now take you; you cannot craft your way in.** The rift cutter recipe is
+  gone, and so is the echo recipe. Entering means reality losing its grip.
+- New `NoclipEvent`: standing inside blocks, sprinting into walls, or staying in the dark
+  (light <= 3 with no sky) builds up exposure. When it is full there is a 3.5 second warning
+  — muffled cave sound, heartbeat, sick yellow screen edges, a crawling scan line, then a
+  flat yellow flash — and then you are in Level 0. Nothing can cancel it.
+- The **first** pull is guaranteed for every player (lower threshold, so the mod is reachable
+  in a first session); after that the threshold roughly triples and the moment is random.
+  Falling out of the world is caught as well. A 5 minute grace period follows every escape.
+- The **rift cutter changed sides**: it no longer opens a way in. It is M.E.G. issue, works
+  only inside a level, and tears a `reality tear` block open in front of you for you to step
+  through. 8 uses instead of 24.
+- `/backrooms anchor` pins a player to reality (builders/admins), and `/backrooms level` is
+  still there for testing.
+- No reality tear is left at your feet any more, and the entry/exit flow is documented in the
+  README under "怎么进去 / 怎么出去".
+
 ## 1.1.0 — level expansion
 
 - **Six new levels** (14 total): Level 3 Electrical Station (steel, ceiling cable runs),

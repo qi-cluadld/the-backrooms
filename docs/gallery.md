@@ -6,7 +6,7 @@ order; the first one is what people see before they click.
 | # | File | Featured | Caption |
 |---|---|---|---|
 | 1 | `docs/icon-1024.png` | yes | The corridor |
-| 2 | `docs/levels.png` | yes | Eight levels, eight palettes |
+| 2 | `docs/levels.png` | yes | Fourteen levels, fourteen palettes |
 | 3 | `docs/mobs.png` | yes | Twelve entities |
 | 4 | `docs/preview_maze.png` | no | Level 0 maze layout |
 
