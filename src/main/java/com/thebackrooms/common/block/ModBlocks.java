@@ -72,6 +72,14 @@ public final class ModBlocks {
                     .strength(0.8F).sound(SoundType.WOOD)));
 
     // ---------------------------------------------------------------- level 2
+    public static final RegistryObject<Block> STEEL_WALL = BLOCKS.register("steel_wall",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(1.8F, 6.0F).sound(SoundType.METAL)));
+
+    public static final RegistryObject<Block> CABLE = BLOCKS.register("cable",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+                    .strength(0.6F).sound(SoundType.WOOL)));
+
     public static final RegistryObject<Block> RUSTY_WALL = BLOCKS.register("rusty_wall",
             () -> new Block(stone(MapColor.COLOR_ORANGE)));
     public static final RegistryObject<Block> METAL_PIPE = BLOCKS.register("metal_pipe",

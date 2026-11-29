@@ -73,6 +73,23 @@ public final class BackroomsOverlay {
         }
     }
 
+    /** The Poolrooms' red dusk paints the fog the colour of the sky. */
+    @SubscribeEvent
+    public void onFogColor(net.minecraftforge.client.event.ViewportEvent.ComputeFogColor event) {
+        if (!BackroomsClientState.isRedDusk()) {
+            return;
+        }
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft.level == null
+                || !minecraft.level.dimension().location().getPath().equals("level_37")) {
+            return;
+        }
+        float pulse = (float) (0.5 + 0.5 * Math.sin(System.currentTimeMillis() / 700.0));
+        event.setRed(0.58F + 0.06F * pulse);
+        event.setGreen(0.14F + 0.03F * pulse);
+        event.setBlue(0.11F + 0.02F * pulse);
+    }
+
     @SubscribeEvent
     public void onOverlay(RenderGuiOverlayEvent.Pre event) {
         if (!event.getOverlay().id().getPath().equals("vignette")) {

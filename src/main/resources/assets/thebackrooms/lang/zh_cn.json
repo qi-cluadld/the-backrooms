@@ -16,6 +16,8 @@
   "block.thebackrooms.hotel_carpet": "酒店地毯",
   "block.thebackrooms.hotel_wall": "酒店墙纸",
   "block.thebackrooms.hotel_panel": "酒店护墙板",
+  "block.thebackrooms.steel_wall": "钢制墙板",
+  "block.thebackrooms.cable": "线缆束",
   "block.thebackrooms.pool_tile": "泳池瓷砖",
   "block.thebackrooms.sunlamp": "日光灯",
   "block.thebackrooms.run_wall": "走廊墙",
@@ -37,9 +39,15 @@
   "level.thebackrooms.level_0": "Level 0 — 后室",
   "level.thebackrooms.level_1": "Level 1 — 宜居地带",
   "level.thebackrooms.level_2": "Level 2 — 管道之梦",
+  "level.thebackrooms.level_3": "Level 3 — 发电站",
   "level.thebackrooms.level_4": "Level 4 — 废弃办公室",
   "level.thebackrooms.level_5": "Level 5 — 恐怖旅馆",
+  "level.thebackrooms.level_6": "Level 6 — 关灯",
+  "level.thebackrooms.level_7": "Level 7 — 深海恐惧",
+  "level.thebackrooms.level_9": "Level 9 — 郊区",
+  "level.thebackrooms.level_11": "Level 11 — 枢纽",
   "level.thebackrooms.level_37": "Level 37 — 泳池房",
+  "level.thebackrooms.level_188": "Level 188 — 窗",
   "level.thebackrooms.level_run": "Level ! — 快跑",
   "level.thebackrooms.level_end": "Level 9223372036854775807 — 终点",
   "entity.thebackrooms.wanderer": "游荡者",
@@ -80,5 +88,7 @@
   "message.thebackrooms.flashlight_off": "手电筒：关",
   "tooltip.thebackrooms.meg_badge": "M.E.G.（Major Explorer Group）的财产。你有一份人情没领。",
   "advancements.thebackrooms.root.title": "后室",
-  "advancements.thebackrooms.root.description": "在没有门的地方，割开一道门。"
+  "advancements.thebackrooms.root.description": "在没有门的地方，割开一道门。",
+  "message.thebackrooms.poolrooms_dusk": "光变成了红色。水不再是水了。",
+  "message.thebackrooms.poolrooms_dawn": "红色退去，池水重新平静下来。"
 }

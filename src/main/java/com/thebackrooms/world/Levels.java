@@ -23,24 +23,37 @@ import java.util.Optional;
 /** The levels of the mod, in progression order. */
 public final class Levels {
     public static final LevelDef LEVEL_0 = new LevelDef("level_0", 0, "yellow_maze", "level.thebackrooms.level_0",
-            0, 7, 1, true, 0.55F, 3, "safe-ish");
+            0, 7, true, 1, true, 0.55F, 3, "safe-ish");
     public static final LevelDef LEVEL_1 = new LevelDef("level_1", 1, "warehouse", "level.thebackrooms.level_1",
-            0, 9, 1, false, 0.35F, 2, "safe");
+            0, 9, true, 1, false, 0.35F, 2, "safe");
     public static final LevelDef LEVEL_2 = new LevelDef("level_2", 2, "pipes", "level.thebackrooms.level_2",
-            0, 4, 2, true, 0.7F, 4, "dangerous");
-    public static final LevelDef LEVEL_4 = new LevelDef("level_4", 3, "office", "level.thebackrooms.level_4",
-            0, 5, 1, true, 0.3F, 2, "unsettling");
-    public static final LevelDef LEVEL_5 = new LevelDef("level_5", 4, "hotel", "level.thebackrooms.level_5",
-            0, 5, 1, true, 0.35F, 3, "hostile");
-    public static final LevelDef LEVEL_37 = new LevelDef("level_37", 5, "poolrooms", "level.thebackrooms.level_37",
-            0, 8, 0, false, 0.0F, 0, "calm");
-    public static final LevelDef LEVEL_RUN = new LevelDef("level_run", 6, "run", "level.thebackrooms.level_run",
-            0, 5, 3, true, 1.0F, 6, "lethal");
-    public static final LevelDef LEVEL_END = new LevelDef("level_end", 7, "the_end", "level.thebackrooms.level_end",
-            0, 8, 0, false, 0.0F, 0, "finale");
+            0, 4, true, 2, true, 0.7F, 4, "dangerous");
+    public static final LevelDef LEVEL_3 = new LevelDef("level_3", 3, "electrical", "level.thebackrooms.level_3",
+            0, 7, true, 1, true, 0.5F, 3, "unsettling");
+    public static final LevelDef LEVEL_4 = new LevelDef("level_4", 4, "office", "level.thebackrooms.level_4",
+            0, 5, true, 1, true, 0.3F, 2, "unsettling");
+    public static final LevelDef LEVEL_5 = new LevelDef("level_5", 5, "hotel", "level.thebackrooms.level_5",
+            0, 5, true, 1, true, 0.35F, 3, "hostile");
+    public static final LevelDef LEVEL_6 = new LevelDef("level_6", 6, "lights_out", "level.thebackrooms.level_6",
+            0, 6, true, 4, true, 0.85F, 4, "lethal");
+    public static final LevelDef LEVEL_7 = new LevelDef("level_7", 7, "ocean", "level.thebackrooms.level_7",
+            0, 12, false, 2, true, 0.3F, 2, "dangerous");
+    public static final LevelDef LEVEL_9 = new LevelDef("level_9", 8, "suburbs", "level.thebackrooms.level_9",
+            0, 8, false, 1, true, 0.35F, 3, "unsettling");
+    public static final LevelDef LEVEL_11 = new LevelDef("level_11", 9, "hub", "level.thebackrooms.level_11",
+            0, 8, true, 0, false, 0.0F, 0, "safe");
+    public static final LevelDef LEVEL_37 = new LevelDef("level_37", 10, "poolrooms", "level.thebackrooms.level_37",
+            0, 8, true, 0, false, 0.0F, 0, "calm");
+    public static final LevelDef LEVEL_188 = new LevelDef("level_188", 11, "windows", "level.thebackrooms.level_188",
+            0, 6, true, 1, true, 0.4F, 3, "hostile");
+    public static final LevelDef LEVEL_RUN = new LevelDef("level_run", 12, "run", "level.thebackrooms.level_run",
+            0, 5, true, 3, true, 1.0F, 6, "lethal");
+    public static final LevelDef LEVEL_END = new LevelDef("level_end", 13, "the_end", "level.thebackrooms.level_end",
+            0, 8, true, 0, false, 0.0F, 0, "finale");
 
     public static final List<LevelDef> ALL = List.of(
-            LEVEL_0, LEVEL_1, LEVEL_2, LEVEL_4, LEVEL_5, LEVEL_37, LEVEL_RUN, LEVEL_END);
+            LEVEL_0, LEVEL_1, LEVEL_2, LEVEL_3, LEVEL_4, LEVEL_5, LEVEL_6, LEVEL_7,
+            LEVEL_9, LEVEL_11, LEVEL_37, LEVEL_188, LEVEL_RUN, LEVEL_END);
 
     private Levels() {
     }

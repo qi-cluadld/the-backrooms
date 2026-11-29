@@ -72,6 +72,7 @@ public final class TheBackrooms {
         MinecraftForge.EVENT_BUS.register(new SanityEvents());
         MinecraftForge.EVENT_BUS.register(new com.thebackrooms.common.entity.LevelSpawner());
         MinecraftForge.EVENT_BUS.register(new com.thebackrooms.common.entity.SpawnGuard());
+        MinecraftForge.EVENT_BUS.register(new com.thebackrooms.world.PoolroomsEvent());
         MinecraftForge.EVENT_BUS.addListener(BackroomsCommands::register);
         if (BackroomsSelfTest.enabled()) {
             MinecraftForge.EVENT_BUS.register(new BackroomsSelfTest());

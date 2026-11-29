@@ -36,12 +36,15 @@ public final class BackroomsNetwork {
     }
 
     public static void register() {
-        int id = 0;
-        CHANNEL.messageBuilder(SanitySyncMessage.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+        CHANNEL.messageBuilder(SanitySyncMessage.class, 0, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(SanitySyncMessage::encode)
                 .decoder(SanitySyncMessage::decode)
                 .consumerMainThread(SanitySyncMessage::handle)
                 .add();
-        id++;
+        CHANNEL.messageBuilder(PoolroomsEventMessage.class, 1, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(PoolroomsEventMessage::encode)
+                .decoder(PoolroomsEventMessage::decode)
+                .consumerMainThread(PoolroomsEventMessage::handle)
+                .add();
     }
 }

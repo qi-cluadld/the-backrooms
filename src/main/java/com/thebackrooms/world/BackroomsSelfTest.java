@@ -24,6 +24,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -116,7 +117,10 @@ public final class BackroomsSelfTest {
         for (int x = -6; x <= 6; x++) {
             for (int z = -6; z <= 6; z++) {
                 columns++;
-                if (level.getBlockState(new BlockPos(x, def.walkY(), z)).isAir()) {
+                net.minecraft.world.level.block.state.BlockState sample =
+                        level.getBlockState(new BlockPos(x, def.walkY(), z));
+                if (sample.isAir() || sample.getFluidState()
+                        .is(net.minecraft.tags.FluidTags.WATER)) {
                     open++;
                 }
             }
@@ -124,8 +128,10 @@ public final class BackroomsSelfTest {
         failures += check(def, "walk space open (" + open + "/" + columns + ")",
                 open > columns / 5);
 
-        BlockState ceiling = level.getBlockState(new BlockPos(0, def.ceilingY(), 0));
-        failures += check(def, "ceiling present", !ceiling.isAir());
+        if (def.hasCeiling()) {
+            BlockState ceiling = level.getBlockState(new BlockPos(0, def.ceilingY(), 0));
+            failures += check(def, "ceiling present", !ceiling.isAir());
+        }
 
         net.minecraft.core.Holder<net.minecraft.world.level.biome.Biome> biome =
                 level.getBiome(new BlockPos(0, def.walkY(), 0));
@@ -146,6 +152,26 @@ public final class BackroomsSelfTest {
         }
         if (def == Levels.LEVEL_5) {
             failures += check(def, "hotel carpet", floor.is(ModBlocks.HOTEL_CARPET.get()));
+        }
+        if (def == Levels.LEVEL_3) {
+            failures += check(def, "concrete floor", floor.is(ModBlocks.CONCRETE_FLOOR.get()));
+        }
+        if (def == Levels.LEVEL_6) {
+            failures += check(def, "concrete floor", floor.is(ModBlocks.CONCRETE_FLOOR.get()));
+        }
+        if (def == Levels.LEVEL_11) {
+            failures += check(def, "concrete floor", floor.is(ModBlocks.CONCRETE_FLOOR.get()));
+        }
+        if (def == Levels.LEVEL_188) {
+            failures += check(def, "office carpet", floor.is(ModBlocks.OFFICE_CARPET.get()));
+        }
+        if (def == Levels.LEVEL_7) {
+            failures += check(def, "seabed is gravel or sand", floor.is(Blocks.GRAVEL)
+                    || floor.is(Blocks.SAND));
+        }
+        if (def == Levels.LEVEL_9) {
+            failures += check(def, "grass or gravel surface", floor.is(Blocks.GRASS_BLOCK)
+                    || floor.is(Blocks.GRAVEL));
         }
         if (def == Levels.LEVEL_END) {
             failures += check(def, "white void floor", floor.is(ModBlocks.VOID_WHITE.get()));

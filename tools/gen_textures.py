@@ -800,6 +800,38 @@ def flashlight():
     return img
 
 
+def steel_wall():
+    """Brushed steel panel with rivets and a weld seam."""
+    rnd = random.Random(5501)
+    img = new_img((0, 0, 0, 255))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            v = 120 + rnd.uniform(-8, 8) + (y % 4) * 2
+            px[x, y] = (clamp(v), clamp(v + 2), clamp(v + 6), 255)
+    for y in range(16):
+        px[7, y] = (86, 88, 94, 255)
+    for (x, y) in ((2, 2), (13, 2), (2, 13), (13, 13), (2, 7), (13, 7)):
+        px[x, y] = (168, 170, 178, 255)
+    return img
+
+
+def cable():
+    """A bundle of dark cables taped together."""
+    rnd = random.Random(5601)
+    img = new_img((0, 0, 0, 255))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            strand = (x + y) % 5
+            shade = 34 + strand * 10 + rnd.uniform(-4, 4)
+            px[x, y] = (clamp(shade), clamp(shade + 2), clamp(shade + 8), 255)
+    for x in (3, 8, 13):
+        for y in range(16):
+            px[x, y] = (168, 150, 60, 255)   # tape
+    return img
+
+
 def logo():
     """128x128 mod logo in the wallpaper palette."""
     img = Image.new("RGBA", (128, 128), (198, 178, 74, 255))
@@ -845,6 +877,8 @@ def main():
     save(pool_tile(), BLOCKS, "pool_tile.png")
     save(sunlamp(), BLOCKS, "sunlamp.png")
     save(noise_block((48, 48, 50), 6, 1000, seams=True), BLOCKS, "run_wall.png")
+    save(steel_wall(), BLOCKS, "steel_wall.png")
+    save(cable(), BLOCKS, "cable.png")
     save(void_block((242, 242, 238)), BLOCKS, "void_white.png")
     save(void_block((16, 16, 18)), BLOCKS, "void_black.png")
     save(level_door(), BLOCKS, "level_door.png")

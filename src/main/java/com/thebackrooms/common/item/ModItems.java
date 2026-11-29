@@ -45,6 +45,8 @@ public final class ModItems {
     public static final RegistryObject<Item> SUPPLY_CRATE = block("supply_crate", ModBlocks.SUPPLY_CRATE);
 
     // --- level 2 -----------------------------------------------------------
+    public static final RegistryObject<Item> STEEL_WALL = block("steel_wall", ModBlocks.STEEL_WALL);
+    public static final RegistryObject<Item> CABLE = block("cable", ModBlocks.CABLE);
     public static final RegistryObject<Item> RUSTY_WALL = block("rusty_wall", ModBlocks.RUSTY_WALL);
     public static final RegistryObject<Item> METAL_PIPE = block("metal_pipe", ModBlocks.METAL_PIPE);
 

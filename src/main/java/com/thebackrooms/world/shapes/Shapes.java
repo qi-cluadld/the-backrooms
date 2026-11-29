@@ -38,6 +38,12 @@ public final class Shapes {
             case "office" -> new OfficeShape(office(), Blocks.GLASS.defaultBlockState(),
                     ModBlocks.CUBICLE_PANEL.get().defaultBlockState());
             case "hotel" -> new GridShape(hotel());
+            case "electrical" -> new GridShape(electrical());
+            case "lights_out" -> new GridShape(lightsOut());
+            case "suburbs" -> new SuburbShape(Levels.LEVEL_9, doorState(true), doorState(false));
+            case "ocean" -> new OceanShape(Levels.LEVEL_7, doorState(true), doorState(false));
+            case "hub" -> new GridShape(hub());
+            case "windows" -> new GridShape(windows());
             case "poolrooms" -> new PoolShape(poolrooms());
             case "run" -> new RunShape(Levels.LEVEL_RUN,
                     ModBlocks.CONCRETE_FLOOR.get().defaultBlockState(),
@@ -95,6 +101,41 @@ public final class Shapes {
                 ModBlocks.HOTEL_WALL.get(), null, 0,
                 ModBlocks.HOTEL_PANEL.get(), 10)
                 .beacon(beacon(false), 2)
+                .build();
+    }
+
+    private static GridShape.Spec electrical() {
+        return base(Levels.LEVEL_3, 8, 55, 2, 15,
+                ModBlocks.CONCRETE_FLOOR.get(), null, 0,
+                ModBlocks.STEEL_WALL.get(), ModBlocks.CABLE.get(), 7,
+                ModBlocks.STEEL_WALL.get(), 9)
+                .pipe(ModBlocks.CABLE.get().defaultBlockState(), 1)
+                .beacon(beacon(true), 2)
+                .build();
+    }
+
+    private static GridShape.Spec lightsOut() {
+        return base(Levels.LEVEL_6, 8, 55, 0, 20,
+                ModBlocks.CONCRETE_FLOOR.get(), null, 0,
+                ModBlocks.RUN_WALL.get(), null, 0,
+                ModBlocks.RUN_WALL.get(), 6)
+                .build();
+    }
+
+    private static GridShape.Spec hub() {
+        return base(Levels.LEVEL_11, 16, 35, 2, 30,
+                ModBlocks.CONCRETE_FLOOR.get(), ModBlocks.OFFICE_CARPET.get(), 10,
+                ModBlocks.OFFICE_WALL.get(), ModBlocks.CONCRETE_WALL.get(), 25,
+                ModBlocks.CONCRETE_WALL.get(), 30)
+                .beacon(beacon(true), 6)
+                .build();
+    }
+
+    private static GridShape.Spec windows() {
+        return base(Levels.LEVEL_188, 12, 45, 3, 20,
+                ModBlocks.OFFICE_CARPET.get(), null, 0,
+                Blocks.GLASS, ModBlocks.VOID_BLACK.get(), 55,
+                ModBlocks.VOID_BLACK.get(), 6)
                 .build();
     }
 

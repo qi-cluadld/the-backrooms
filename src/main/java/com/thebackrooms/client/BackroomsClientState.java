@@ -22,6 +22,7 @@ import com.thebackrooms.common.Sanity;
 /** Client-side mirror of the local player's sanity. */
 public final class BackroomsClientState {
     private static int sanity = Sanity.MAX;
+    private static boolean redDusk;
 
     private BackroomsClientState() {
     }
@@ -32,6 +33,14 @@ public final class BackroomsClientState {
 
     public static void setSanity(int value) {
         sanity = Math.max(0, Math.min(Sanity.MAX, value));
+    }
+
+    public static void setRedDusk(boolean active) {
+        redDusk = active;
+    }
+
+    public static boolean isRedDusk() {
+        return redDusk;
     }
 
     /** 0.0 (lucid) .. 1.0 (gone). */

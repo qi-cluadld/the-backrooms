@@ -17,15 +17,22 @@ files = {}
 
 # ------------------------------------------------------------------ levels
 # id, style, fixed_time, ambient_light
+# id, style, fixed_time, ambient_light, has_skylight, has_ceiling
 LEVELS = [
-    ("level_0", "yellow_maze", 18000, 0.02),
-    ("level_1", "warehouse", 6000, 0.06),
-    ("level_2", "pipes", 18000, 0.03),
-    ("level_4", "office", 6000, 0.10),
-    ("level_5", "hotel", 18000, 0.05),
-    ("level_37", "poolrooms", 6000, 0.45),
-    ("level_run", "run", 18000, 0.02),
-    ("level_end", "the_end", 6000, 0.85),
+    ("level_0", "yellow_maze", 18000, 0.02, False, True),
+    ("level_1", "warehouse", 6000, 0.06, False, True),
+    ("level_2", "pipes", 18000, 0.03, False, True),
+    ("level_3", "electrical", 18000, 0.05, False, True),
+    ("level_4", "office", 6000, 0.10, False, True),
+    ("level_5", "hotel", 18000, 0.05, False, True),
+    ("level_6", "lights_out", 18000, 0.00, False, True),
+    ("level_7", "ocean", 6000, 0.25, True, False),
+    ("level_9", "suburbs", 13000, 0.20, True, False),
+    ("level_11", "hub", 6000, 0.10, False, True),
+    ("level_37", "poolrooms", 6000, 0.45, False, True),
+    ("level_188", "windows", 6000, 0.04, False, True),
+    ("level_run", "run", 18000, 0.02, False, True),
+    ("level_end", "the_end", 6000, 0.85, False, True),
 ]
 
 # cube_all blocks that also have an item form
@@ -34,6 +41,7 @@ CUBE_BLOCKS = [
     "concrete_floor", "concrete_wall", "supply_crate", "rusty_wall", "metal_pipe",
     "office_carpet", "office_wall", "cubicle_panel", "hotel_carpet", "hotel_wall", "hotel_panel",
     "pool_tile", "sunlamp", "run_wall", "void_white", "void_black", "fluorescent_lamp",
+    "steel_wall", "cable",
 ]
 
 for name in CUBE_BLOCKS:
@@ -89,6 +97,7 @@ BLOCKS_EN = {
     "rusty_wall": "Rusted Wall", "metal_pipe": "Metal Pipe",
     "office_carpet": "Office Carpet", "office_wall": "Office Wall", "cubicle_panel": "Cubicle Panel",
     "hotel_carpet": "Hotel Carpet", "hotel_wall": "Hotel Wallpaper", "hotel_panel": "Hotel Panel",
+    "steel_wall": "Steel Wall", "cable": "Cable Bundle",
     "pool_tile": "Pool Tile", "sunlamp": "Sun Lamp", "run_wall": "Corridor Wall",
     "void_white": "White Void", "void_black": "Black Void",
     "fluorescent_lamp": "Fluorescent Lamp", "glowstick_light": "Glowstick Light",
@@ -102,6 +111,7 @@ BLOCKS_ZH = {
     "rusty_wall": "锈蚀的墙", "metal_pipe": "金属管道",
     "office_carpet": "办公地毯", "office_wall": "办公隔墙", "cubicle_panel": "隔间板",
     "hotel_carpet": "酒店地毯", "hotel_wall": "酒店墙纸", "hotel_panel": "酒店护墙板",
+    "steel_wall": "钢制墙板", "cable": "线缆束",
     "pool_tile": "泳池瓷砖", "sunlamp": "日光灯", "run_wall": "走廊墙",
     "void_white": "白色虚空", "void_black": "黑色虚空",
     "fluorescent_lamp": "荧光灯", "glowstick_light": "荧光棒光源",
@@ -110,15 +120,23 @@ BLOCKS_ZH = {
 }
 LEVELS_EN = {
     "level_0": "Level 0 — The Backrooms", "level_1": "Level 1 — Habitable Zone",
-    "level_2": "Level 2 — Pipe Dreams", "level_4": "Level 4 — Abandoned Office",
-    "level_5": "Level 5 — Terror Hotel", "level_37": "Level 37 — The Poolrooms",
+    "level_2": "Level 2 — Pipe Dreams", "level_3": "Level 3 — Electrical Station",
+    "level_4": "Level 4 — Abandoned Office",
+    "level_5": "Level 5 — Terror Hotel", "level_6": "Level 6 — Lights Out",
+    "level_7": "Level 7 — Thalassophobia", "level_9": "Level 9 — Suburbs",
+    "level_11": "Level 11 — The Hub", "level_37": "Level 37 — The Poolrooms",
+    "level_188": "Level 188 — The Windows",
     "level_run": "Level ! — Run For Your Life",
     "level_end": "Level 9223372036854775807 — The End",
 }
 LEVELS_ZH = {
     "level_0": "Level 0 — 后室", "level_1": "Level 1 — 宜居地带",
-    "level_2": "Level 2 — 管道之梦", "level_4": "Level 4 — 废弃办公室",
-    "level_5": "Level 5 — 恐怖旅馆", "level_37": "Level 37 — 泳池房",
+    "level_2": "Level 2 — 管道之梦", "level_3": "Level 3 — 发电站",
+    "level_4": "Level 4 — 废弃办公室",
+    "level_5": "Level 5 — 恐怖旅馆", "level_6": "Level 6 — 关灯",
+    "level_7": "Level 7 — 深海恐惧", "level_9": "Level 9 — 郊区",
+    "level_11": "Level 11 — 枢纽", "level_37": "Level 37 — 泳池房",
+    "level_188": "Level 188 — 窗",
     "level_run": "Level ! — 快跑",
     "level_end": "Level 9223372036854775807 — 终点",
 }
@@ -235,6 +253,8 @@ ZH["tooltip.thebackrooms.flashlight_on"] = "已开启。电池在消耗。"
 ZH["tooltip.thebackrooms.flashlight_off"] = "已关闭。"
 ZH["message.thebackrooms.flashlight_on"] = "手电筒：开"
 ZH["message.thebackrooms.flashlight_off"] = "手电筒：关"
+ZH["message.thebackrooms.poolrooms_dusk"] = "光变成了红色。水不再是水了。"
+ZH["message.thebackrooms.poolrooms_dawn"] = "红色退去，池水重新平静下来。"
 ZH["tooltip.thebackrooms.meg_badge"] = "M.E.G.（Major Explorer Group）的财产。你有一份人情没领。"
 ZH["advancements.thebackrooms.root.title"] = "后室"
 ZH["advancements.thebackrooms.root.description"] = "在没有门的地方，割开一道门。"
@@ -268,13 +288,13 @@ files[f"data/{NS}/worldgen/biome/backrooms_level.json"] = {
 }
 
 # ------------------------------------------------------------------ dimensions
-for level_id, style, fixed_time, ambient in LEVELS:
+for level_id, style, fixed_time, ambient, skylight, ceiling in LEVELS:
     files[f"data/{NS}/dimension_type/{level_id}.json"] = {
         "ultrawarm": False,
         "natural": False,
         "coordinate_scale": 1.0,
-        "has_skylight": False,
-        "has_ceiling": True,
+        "has_skylight": skylight,
+        "has_ceiling": ceiling,
         "ambient_light": ambient,
         "fixed_time": fixed_time,
         "monster_spawn_block_light_limit": 0,

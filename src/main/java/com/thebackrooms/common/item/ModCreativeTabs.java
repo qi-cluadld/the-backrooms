@@ -50,6 +50,8 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.CONCRETE_FLOOR.get());
                         output.accept(ModItems.CONCRETE_WALL.get());
                         output.accept(ModItems.SUPPLY_CRATE.get());
+                        output.accept(ModItems.STEEL_WALL.get());
+                        output.accept(ModItems.CABLE.get());
                         output.accept(ModItems.RUSTY_WALL.get());
                         output.accept(ModItems.METAL_PIPE.get());
                         output.accept(ModItems.OFFICE_CARPET.get());

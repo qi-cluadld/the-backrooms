@@ -1,0 +1,12 @@
+{
+  "type": "thebackrooms:level_7",
+  "generator": {
+    "type": "thebackrooms:level",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "thebackrooms:backrooms_level"
+    },
+    "seed": 0,
+    "style": "ocean"
+  }
+}

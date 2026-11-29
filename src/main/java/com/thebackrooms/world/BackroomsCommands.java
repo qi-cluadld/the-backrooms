@@ -44,6 +44,9 @@ public final class BackroomsCommands {
                                             String path = ResourceLocationArgument.getId(context, "id").getPath();
                                             return jump(context.getSource(), path);
                                         })))
+                        .then(Commands.literal("dusk")
+                                .then(Commands.literal("start").executes(context -> dusk(context.getSource(), true)))
+                                .then(Commands.literal("stop").executes(context -> dusk(context.getSource(), false))))
                         .then(Commands.literal("sanity")
                                 .then(Commands.literal("get").executes(context -> {
                                     if (!(context.getSource().getEntity() instanceof ServerPlayer player)) {
@@ -78,6 +81,21 @@ public final class BackroomsCommands {
                     Component.translatable(level.titleKey()).getString())), false);
         }
         return Levels.ALL.size();
+    }
+
+    private static int dusk(CommandSourceStack source, boolean active) {
+        if (!(source.getEntity() instanceof ServerPlayer player)) {
+            source.sendFailure(Component.literal("Run this as a player."));
+            return 0;
+        }
+        LevelDef current = Levels.byDimension(player.level()).orElse(null);
+        if (current != Levels.LEVEL_37) {
+            source.sendFailure(Component.literal("The red dusk only happens on Level 37."));
+            return 0;
+        }
+        PoolroomsEvent.force((net.minecraft.server.level.ServerLevel) player.level(), active);
+        source.sendSuccess(() -> Component.literal(active ? "Red dusk started." : "Red dusk stopped."), false);
+        return 1;
     }
 
     private static int jump(CommandSourceStack source, String id) {

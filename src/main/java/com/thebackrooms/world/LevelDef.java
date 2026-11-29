@@ -31,15 +31,16 @@ import net.minecraft.world.level.Level;
  * @param style         generator style passed to {@code thebackrooms:level}
  * @param titleKey      translation key for the level title shown on entry
  * @param floorY        Y of the floor layer
- * @param ceilingY      Y of the ceiling layer
+ * @param ceilingY      Y of the ceiling layer (also the top of the generated volume)
+ * @param hasCeiling    false for the open-sky levels (7, 9)
  * @param sanityDrain   sanity lost per second while inside
- * @param hostile       whether wanderers may be spawned here
+ * @param hostile       whether our mobs may spawn here
  * @param spawnChance   chance per spawn attempt
- * @param maxWanderers  cap of nearby wanderers
+ * @param maxWanderers  cap of nearby mobs
  * @param danger        rough danger label, shown by /backrooms list
  */
 public record LevelDef(String id, int depth, String style, String titleKey,
-                       int floorY, int ceilingY, int sanityDrain,
+                       int floorY, int ceilingY, boolean hasCeiling, int sanityDrain,
                        boolean hostile, float spawnChance, int maxWanderers, String danger) {
 
     public ResourceKey<Level> dimension() {

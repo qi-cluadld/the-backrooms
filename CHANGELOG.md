@@ -3,6 +3,26 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.1.0 — level expansion
+
+- **Six new levels** (14 total): Level 3 Electrical Station (steel, ceiling cable runs),
+  Level 6 Lights Out (no light source at all), Level 7 Thalassophobia (open water, sandbars),
+  Level 9 Suburbs (open dusk sky, gravel streets, plank houses), Level 11 The Hub
+  (a door-dense transit hall, safe) and Level 188 The Windows (glass walls onto the void).
+- New blocks: steel wall, cable bundle. Levels 7 and 9 are the first open-sky dimensions
+  (`has_skylight`, no ceiling).
+- Level doors added to the two custom shapes, so every level remains traversable both ways.
+- Smoke test now covers 14 dimensions and 86 checks.
+
+## 1.0.5
+
+- **Level 37 red dusk.** Every 4–8 minutes the Poolrooms light turns red for 90 seconds.
+  While it lasts the water is toxic: standing in it deals magic damage, applies poison and
+  drains 4 sanity per second, with bubbles and a low rumble. The client fog is tinted red
+  for players in that level.
+- `/backrooms dusk start|stop` triggers it on demand on Level 37, for testing.
+- Dusk state is synced on level change, so walking in mid-event shows the right sky.
+
 ## 1.0.4
 
 - **No more vanilla mobs in the Backrooms.** Three fixes:
