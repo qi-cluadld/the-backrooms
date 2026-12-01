@@ -5,7 +5,7 @@
 一个 Minecraft **1.20.1 Forge** 模组：现实偶尔会松手，把你扔进后室，一层一层往下走。
 **十四层**、十二种实体、两个组织、一条三段的委托任务线。
 
-**成品：`dist/thebackrooms-1.2.1.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
+**成品：`dist/thebackrooms-1.2.2.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
 
 **许可证：GPL-3.0-only**（GNU General Public License v3.0）。协议全文见 [LICENSE](LICENSE)，也打包在 jar 根目录里。
 
@@ -125,7 +125,7 @@ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot"
 .\gradlew.bat build
 ```
 
-产物：`build/libs/thebackrooms-1.2.1.jar`（已 reobf）。
+产物：`build/libs/thebackrooms-1.2.2.jar`（已 reobf）。
 
 ```powershell
 .\gradlew.bat runClient
@@ -195,6 +195,9 @@ tools/
 - 怪物贴图的 UV 是手工对位，可能有个别面错位（尤其猎犬/死亡蛾的自定义模型）。
 - 原作的 Clump、Wretch、Partygoers、Death Rat 等尚未实现；目前 12 种实体 + 2 个组织 + 1 条委托线。
 - 进入方式是随机的（黑处待久 / 挤墙 / 掉虚空）；想主动测试用 `/backrooms level level_0`，想不被卷走用 `/backrooms anchor`。
+- 旧世界在 1.0.4 之前生成的区块里还残留着 `minecraft:plains` 生物群系，所以刷怪逻辑现在有两层：
+  出生位置检查直接拒绝 + 每秒扫荡一次，非本模组的生物会被清掉；**唯一例外**是 Level 0 柜子里那只
+  带 `thebackrooms_closet_zombie` 标签的僵尸。
 - 组织还没有声望/阵营关系，委托奖励是一次性的（每个存档只能各领一遍）。
 - Level 37 的水是原版水（会流动），1 格深。
 

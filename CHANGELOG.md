@@ -3,6 +3,17 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.2.2 — nobody else gets in
+
+- Fixed vanilla hostiles appearing inside the levels. Two layers now: a
+  `MobSpawnEvent.SpawnPlacementCheck` denial rejects the position before an entity is even
+  created, and a once-a-second sweep discards any non-mod mob that still made it in
+  (old chunks that still carry the pre-1.0.4 `minecraft:plains` biome, reinforcement
+  spawns, mobs injected by another mod).
+- The one exception is the closet zombie in Level 0: it carries the
+  `thebackrooms_closet_zombie` tag, and it is the only mob that can earn the hidden
+  advancement.
+
 ## 1.2.1 — something in a closet
 
 - One sealed stone-brick box now exists somewhere in Level 0, built the first time a player

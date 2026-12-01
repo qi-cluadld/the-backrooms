@@ -1,2 +1,2 @@
-35013b6e97699a75db55c7dcde2c3485f86dd53a225b9950c7ebe9900f39ccca  thebackrooms-1.2.1-src.zip
-198cad252b08f5d028dacdf759e45d2e20f6c38c60ba535bae959970f9865cf1  thebackrooms-1.2.1.jar
+ee9ce831857e4ee1bae602c1e4e39e7888f3f1211ced0bbdbb54dbe91303aa4f  thebackrooms-1.2.2-src.zip
+5093f18a435690a51dc50733db8c8eeaa241afd1370595fb3d160a19cfb0f309  thebackrooms-1.2.2.jar

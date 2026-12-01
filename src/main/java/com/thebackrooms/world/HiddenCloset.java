@@ -125,6 +125,7 @@ public class HiddenCloset {
         zombie.setCustomName(Component.translatable("entity.thebackrooms.closet_zombie"));
         zombie.setCustomNameVisible(false);
         zombie.getPersistentData().putBoolean(ZOMBIE_TAG, true);
+        zombie.addTag(ZOMBIE_TAG);
         level.addFreshEntity(zombie);
         return true;
     }
@@ -136,7 +137,7 @@ public class HiddenCloset {
             return;
         }
         Entity killer = event.getSource().getEntity();
-        if (killer == null || !killer.getPersistentData().getBoolean(ZOMBIE_TAG)) {
+        if (killer == null || !killer.getTags().contains(ZOMBIE_TAG)) {
             return;
         }
         var advancement = player.server.getAdvancements().getAdvancement(ADVANCEMENT);
