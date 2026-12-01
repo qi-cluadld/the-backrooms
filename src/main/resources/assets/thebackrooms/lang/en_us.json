@@ -96,5 +96,8 @@
   "advancements.thebackrooms.root.title": "The Backrooms",
   "advancements.thebackrooms.root.description": "Reality let go. You did not get a choice.",
   "message.thebackrooms.poolrooms_dusk": "The light turns red. The water stops being water.",
-  "message.thebackrooms.poolrooms_dawn": "The red drains away. The pools are calm again."
+  "message.thebackrooms.poolrooms_dawn": "The red drains away. The pools are calm again.",
+  "entity.thebackrooms.closet_zombie": "The Janitor",
+  "advancements.thebackrooms.closet.title": "The Janitor",
+  "advancements.thebackrooms.closet.description": "Killed by a vanilla zombie inside the Backrooms. It should have been kept out."
 }

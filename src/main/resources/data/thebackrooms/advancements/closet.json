@@ -1,0 +1,23 @@
+{
+  "parent": "thebackrooms:root",
+  "display": {
+    "icon": {
+      "item": "minecraft:zombie_head"
+    },
+    "title": {
+      "translate": "advancements.thebackrooms.closet.title"
+    },
+    "description": {
+      "translate": "advancements.thebackrooms.closet.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "killed": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -5,7 +5,7 @@
 一个 Minecraft **1.20.1 Forge** 模组：现实偶尔会松手，把你扔进后室，一层一层往下走。
 **十四层**、十二种实体、两个组织、一条三段的委托任务线。
 
-**成品：`dist/thebackrooms-1.2.0.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
+**成品：`dist/thebackrooms-1.2.1.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
 
 **许可证：GPL-3.0-only**（GNU General Public License v3.0）。协议全文见 [LICENSE](LICENSE)，也打包在 jar 根目录里。
 
@@ -98,7 +98,7 @@
 ## 层与层之间
 
 - **层级门**：生成在墙体里，1×2，自发光。`deeper` 门进下一层（终点之后回到 Level 0），另一面回上一层。每段墙 4–10% 概率，需要找。
-- **`/backrooms`**（OP）：`list` / `level level_37` / `sanity get|set` / `anchor`。
+- **`/backrooms`**（OP）：`list` / `level level_37` / `sanity get|set` / `anchor` / `closet`。
 
 ## 理智系统
 
@@ -125,7 +125,7 @@ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot"
 .\gradlew.bat build
 ```
 
-产物：`build/libs/thebackrooms-1.2.0.jar`（已 reobf）。
+产物：`build/libs/thebackrooms-1.2.1.jar`（已 reobf）。
 
 ```powershell
 .\gradlew.bat runClient
@@ -168,6 +168,7 @@ src/main/java/com/thebackrooms/
     shapes/                        GridShape / OfficeShape / PoolShape / RunShape / EndShape / Shapes
     LevelTravel.java               层间传送、门、安全落点
     NoclipEvent.java              卡出（被卷进后室）的触发与预警
+    HiddenCloset.java             Level 0 里那只关在石砖柜子里的原版僵尸
     BackroomsTravel.java           回主世界（只出不进）
     BackroomsCommands.java         /backrooms
     BackroomsSelfTest.java         无头冒烟测试

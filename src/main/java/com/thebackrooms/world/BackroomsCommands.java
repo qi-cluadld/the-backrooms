@@ -50,6 +50,21 @@ public final class BackroomsCommands {
                                                     : "message.thebackrooms.anchor_off"), false);
                                     return 1;
                                 }))
+                        .then(Commands.literal("closet")
+                                .executes(context -> {
+                                    if (!(context.getSource().getEntity() instanceof ServerPlayer player)) {
+                                        context.getSource().sendFailure(Component.literal("Run this as a player."));
+                                        return 0;
+                                    }
+                                    if (!HiddenCloset.buildNear(player)) {
+                                        context.getSource().sendFailure(Component.literal(
+                                                "No free room nearby, or you are not in a level."));
+                                        return 0;
+                                    }
+                                    context.getSource().sendSuccess(() -> Component.literal(
+                                            "The closet is a few rooms away."), false);
+                                    return 1;
+                                }))
                         .then(Commands.literal("level")
                                 .then(Commands.argument("id", ResourceLocationArgument.id())
                                         .executes(context -> {

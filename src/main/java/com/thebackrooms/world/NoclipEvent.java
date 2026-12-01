@@ -192,6 +192,7 @@ public class NoclipEvent {
             state.exposure = 0.0D;
             return;
         }
+        HiddenCloset.ensure(player);
         player.displayClientMessage(Component.translatable("message.thebackrooms.noclip")
                 .withStyle(ChatFormatting.DARK_GRAY), true);
         player.level().playSound(null, player.blockPosition(), SoundEvents.PORTAL_TRAVEL,

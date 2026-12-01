@@ -96,5 +96,8 @@
   "advancements.thebackrooms.root.title": "后室",
   "advancements.thebackrooms.root.description": "现实松开了手。你没有选择。",
   "message.thebackrooms.poolrooms_dusk": "光变成了红色。水不再是水了。",
-  "message.thebackrooms.poolrooms_dawn": "红色退去，池水重新平静下来。"
+  "message.thebackrooms.poolrooms_dawn": "红色退去，池水重新平静下来。",
+  "entity.thebackrooms.closet_zombie": "维修工",
+  "advancements.thebackrooms.closet.title": "维修工",
+  "advancements.thebackrooms.closet.description": "在后室里被一只原版僵尸杀死。它本该被拦在门外。"
 }

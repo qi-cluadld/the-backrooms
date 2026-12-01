@@ -3,6 +3,14 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.2.1 — something in a closet
+
+- One sealed stone-brick box now exists somewhere in Level 0, built the first time a player
+  is pulled in. It holds exactly one zombie, which the level's spawn guard would otherwise
+  never allow in. Break in and it is waiting.
+- A hidden advancement ("The Janitor") is awarded only if that zombie kills you.
+- `/backrooms closet` builds one a few rooms away, for testing.
+
 ## 1.2.0 — you do not get to choose
 
 - **The Backrooms now take you; you cannot craft your way in.** The rift cutter recipe is

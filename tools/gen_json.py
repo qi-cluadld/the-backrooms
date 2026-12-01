@@ -239,6 +239,10 @@ def build_lang(blocks, items, levels, messages):
     lang["tooltip.thebackrooms.meg_badge"] = "Property of the Major Explorer Group. You are owed a favour."
     lang["advancements.thebackrooms.root.title"] = "The Backrooms"
     lang["advancements.thebackrooms.root.description"] = "Reality let go. You did not get a choice."
+    lang["entity.thebackrooms.closet_zombie"] = "The Janitor"
+    lang["advancements.thebackrooms.closet.title"] = "The Janitor"
+    lang["advancements.thebackrooms.closet.description"] = \
+        "Killed by a vanilla zombie inside the Backrooms. It should have been kept out."
     return lang
 
 EN = build_lang(BLOCKS_EN, ITEMS_EN, LEVELS_EN, MESSAGES_EN)
@@ -272,6 +276,9 @@ ZH["message.thebackrooms.poolrooms_dawn"] = "红色退去，池水重新平静�
 ZH["tooltip.thebackrooms.meg_badge"] = "M.E.G.（Major Explorer Group）的财产。你有一份人情没领。"
 ZH["advancements.thebackrooms.root.title"] = "后室"
 ZH["advancements.thebackrooms.root.description"] = "现实松开了手。你没有选择。"
+ZH["entity.thebackrooms.closet_zombie"] = "维修工"
+ZH["advancements.thebackrooms.closet.title"] = "维修工"
+ZH["advancements.thebackrooms.closet.description"] = "在后室里被一只原版僵尸杀死。它本该被拦在门外。"
 
 files[f"assets/{NS}/lang/en_us.json"] = EN
 files[f"assets/{NS}/lang/zh_cn.json"] = ZH
@@ -375,6 +382,19 @@ files[f"data/{NS}/advancements/root.json"] = {
         "trigger": "minecraft:changed_dimension",
         "conditions": {"to": f"{NS}:level_0"},
     }},
+}
+
+
+files[f"data/{NS}/advancements/closet.json"] = {
+    "parent": f"{NS}:root",
+    "display": {
+        "icon": {"item": "minecraft:zombie_head"},
+        "title": {"translate": "advancements.thebackrooms.closet.title"},
+        "description": {"translate": "advancements.thebackrooms.closet.description"},
+        "frame": "challenge", "show_toast": True, "announce_to_chat": False, "hidden": True,
+    },
+    # the criterion is granted from HiddenCloset: the closet's zombie has to do it
+    "criteria": {"killed": {"trigger": "minecraft:impossible"}},
 }
 
 

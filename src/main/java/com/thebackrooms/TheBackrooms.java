@@ -74,6 +74,7 @@ public final class TheBackrooms {
         MinecraftForge.EVENT_BUS.register(new com.thebackrooms.common.entity.SpawnGuard());
         MinecraftForge.EVENT_BUS.register(new com.thebackrooms.world.PoolroomsEvent());
         MinecraftForge.EVENT_BUS.register(new com.thebackrooms.world.NoclipEvent());
+        MinecraftForge.EVENT_BUS.register(new com.thebackrooms.world.HiddenCloset());
         MinecraftForge.EVENT_BUS.addListener(BackroomsCommands::register);
         if (BackroomsSelfTest.enabled()) {
             MinecraftForge.EVENT_BUS.register(new BackroomsSelfTest());
