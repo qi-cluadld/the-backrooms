@@ -71,6 +71,12 @@ public final class LevelMobs {
         put("level_run",
                 ModEntities.HOUND.get(), 45,
                 ModEntities.RUNNER.get(), 55);
+        // Level 2015: things drawn to the last working screens
+        put("level_2015",
+                ModEntities.DEATHMOTH.get(), 40,
+                ModEntities.FACELING.get(), 30,
+                ModEntities.HOUND.get(), 20,
+                ModEntities.CRAWLER.get(), 10);
         // The End: nothing follows you here.
     }
 

@@ -3,6 +3,18 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.3.0 — Level 2015, the abandoned computer level
+
+- **A fifteenth level**: Level 2015, a floor of offices from the 2014-2016 hardware
+  graveyard. Beige plastic walls, dusty floors, and rows of old computers whose CRT
+  monitors are still the only light source. It sits just before the End.
+- Six new blocks: aged computer wall, dead monitor (faint blue glow), dusty computer
+  floor, beige computer desk, still running monitor (light 12) and old keyboard.
+- New `CrtShape`: room centres roll a desk cluster 45% of the time, with the monitor on
+  the desk and the keyboard beside it. No ceiling lights at all.
+- Level 2015 mob table: deathmoths and facelings, a few hounds and crawlers.
+- `/backrooms list` and the smoke test now cover 15 levels.
+
 ## 1.2.2 — nobody else gets in
 
 - Fixed vanilla hostiles appearing inside the levels. Two layers now: a

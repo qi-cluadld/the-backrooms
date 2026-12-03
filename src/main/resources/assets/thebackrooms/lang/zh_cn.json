@@ -99,5 +99,12 @@
   "message.thebackrooms.poolrooms_dawn": "红色退去，池水重新平静下来。",
   "entity.thebackrooms.closet_zombie": "维修工",
   "advancements.thebackrooms.closet.title": "维修工",
-  "advancements.thebackrooms.closet.description": "在后室里被一只原版僵尸杀死。它本该被拦在门外。"
+  "advancements.thebackrooms.closet.description": "在后室里被一只原版僵尸杀死。它本该被拦在门外。",
+  "block.thebackrooms.crt_wall": "老旧电脑墙板",
+  "block.thebackrooms.crt_screen": "熄灭的显示器",
+  "block.thebackrooms.crt_floor": "积灰的地板",
+  "block.thebackrooms.desk_beige": "米色电脑桌",
+  "block.thebackrooms.crt_monitor": "还在运行的显示器",
+  "block.thebackrooms.keyboard": "老式键盘",
+  "level.thebackrooms.level_2015": "Level 2015 — 废弃电脑层"
 }

@@ -98,6 +98,14 @@ public final class ModItems {
     public static final RegistryObject<Item> RUNNER_SPAWN_EGG = ITEMS.register("runner_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.RUNNER, 0x2A1010, 0xFF6040, new Item.Properties()));
 
+    // --- level 2015 ---------------------------------------------------------
+    public static final RegistryObject<Item> CRT_WALL = block("crt_wall", ModBlocks.CRT_WALL);
+    public static final RegistryObject<Item> CRT_SCREEN = block("crt_screen", ModBlocks.CRT_SCREEN);
+    public static final RegistryObject<Item> CRT_FLOOR = block("crt_floor", ModBlocks.CRT_FLOOR);
+    public static final RegistryObject<Item> DESK_BEIGE = block("desk_beige", ModBlocks.DESK_BEIGE);
+    public static final RegistryObject<Item> CRT_MONITOR = block("crt_monitor", ModBlocks.CRT_MONITOR);
+    public static final RegistryObject<Item> KEYBOARD = block("keyboard", ModBlocks.KEYBOARD);
+
     private static RegistryObject<Item> block(String name,
                                               RegistryObject<? extends net.minecraft.world.level.block.Block> block) {
         return ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));

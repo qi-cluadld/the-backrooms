@@ -50,6 +50,10 @@ public final class Shapes {
                     ModBlocks.RUN_WALL.get().defaultBlockState(),
                     ModBlocks.FLUORESCENT_LAMP.get().defaultBlockState(),
                     doorState(true), doorState(false));
+            case "crt" -> new CrtShape(crt(),
+                    ModBlocks.DESK_BEIGE.get().defaultBlockState(),
+                    ModBlocks.CRT_MONITOR.get().defaultBlockState(),
+                    ModBlocks.KEYBOARD.get().defaultBlockState());
             case "the_end" -> new EndShape(Levels.LEVEL_END,
                     ModBlocks.VOID_WHITE.get().defaultBlockState(),
                     ModBlocks.VOID_BLACK.get().defaultBlockState(),
@@ -136,6 +140,15 @@ public final class Shapes {
                 ModBlocks.OFFICE_CARPET.get(), null, 0,
                 Blocks.GLASS, ModBlocks.VOID_BLACK.get(), 55,
                 ModBlocks.VOID_BLACK.get(), 6)
+                .build();
+    }
+
+    /** Level 2015: no ceiling lights at all, the monitors are the light source. */
+    private static GridShape.Spec crt() {
+        return base(Levels.LEVEL_2015, 10, 46, 0, 24,
+                ModBlocks.CRT_FLOOR.get(), null, 0,
+                ModBlocks.CRT_WALL.get(), ModBlocks.CRT_SCREEN.get(), 10,
+                ModBlocks.CEILING_TILE.get(), 8)
                 .build();
     }
 

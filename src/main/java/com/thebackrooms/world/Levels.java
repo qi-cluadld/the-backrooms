@@ -48,12 +48,14 @@ public final class Levels {
             0, 6, true, 1, true, 0.4F, 3, "hostile");
     public static final LevelDef LEVEL_RUN = new LevelDef("level_run", 12, "run", "level.thebackrooms.level_run",
             0, 5, true, 3, true, 1.0F, 6, "lethal");
-    public static final LevelDef LEVEL_END = new LevelDef("level_end", 13, "the_end", "level.thebackrooms.level_end",
+    public static final LevelDef LEVEL_2015 = new LevelDef("level_2015", 13, "crt", "level.thebackrooms.level_2015",
+            0, 7, true, 2, true, 0.45F, 3, "unsettling");
+    public static final LevelDef LEVEL_END = new LevelDef("level_end", 14, "the_end", "level.thebackrooms.level_end",
             0, 8, true, 0, false, 0.0F, 0, "finale");
 
     public static final List<LevelDef> ALL = List.of(
             LEVEL_0, LEVEL_1, LEVEL_2, LEVEL_3, LEVEL_4, LEVEL_5, LEVEL_6, LEVEL_7,
-            LEVEL_9, LEVEL_11, LEVEL_37, LEVEL_188, LEVEL_RUN, LEVEL_END);
+            LEVEL_9, LEVEL_11, LEVEL_37, LEVEL_188, LEVEL_RUN, LEVEL_2015, LEVEL_END);
 
     private Levels() {
     }

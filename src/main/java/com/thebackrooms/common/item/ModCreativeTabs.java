@@ -63,6 +63,12 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.POOL_TILE.get());
                         output.accept(ModItems.SUNLAMP.get());
                         output.accept(ModItems.RUN_WALL.get());
+                        output.accept(ModItems.CRT_WALL.get());
+                        output.accept(ModItems.CRT_SCREEN.get());
+                        output.accept(ModItems.CRT_FLOOR.get());
+                        output.accept(ModItems.DESK_BEIGE.get());
+                        output.accept(ModItems.CRT_MONITOR.get());
+                        output.accept(ModItems.KEYBOARD.get());
                         output.accept(ModItems.VOID_WHITE.get());
                         output.accept(ModItems.VOID_BLACK.get());
                     })

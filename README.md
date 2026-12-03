@@ -3,15 +3,15 @@
 <img src="docs/icon.png" width="120" align="right" alt="The Backrooms icon">
 
 一个 Minecraft **1.20.1 Forge** 模组：现实偶尔会松手，把你扔进后室，一层一层往下走。
-**十四层**、十二种实体、两个组织、一条三段的委托任务线。
+**十五层**、十二种实体、两个组织、一条三段的委托任务线。
 
-**成品：`dist/thebackrooms-1.2.2.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
+**成品：`dist/thebackrooms-1.3.0.jar`** —— 丢进 `.minecraft/mods/`（需要 Forge 1.20.1，建议 47.3.0+）。
 
 **许可证：GPL-3.0-only**（GNU General Public License v3.0）。协议全文见 [LICENSE](LICENSE)，也打包在 jar 根目录里。
 
 ![各层级调色板](docs/levels.png)
 
-## 十四层
+## 十五层
 
 | 层级 | 生成风格 | 危险度 | 理智流失 |
 |---|---|---|---|
@@ -29,6 +29,7 @@
 | **188** · 窗 | 玻璃墙外全是虚空，办公室风格 | 中高 | 1/秒 |
 | **!** · 快跑 | 无限直走廊、铁栅门、猎犬与奔逃者 | 致命 | 3/秒 |
 | **9223…807** · 终点 | 白地板、黑虚空、黑柱、一扇回程门 | 无 | 0 |
+| **2015** · 废弃电脑层 | 米色塑料墙板、成排老电脑、只有还亮着的 CRT 屏幕发光 | 中 | 2/秒 |
 
 ![怪物贴图](docs/mobs.png)
 
@@ -125,7 +126,7 @@ $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot"
 .\gradlew.bat build
 ```
 
-产物：`build/libs/thebackrooms-1.2.2.jar`（已 reobf）。
+产物：`build/libs/thebackrooms-1.3.0.jar`（已 reobf）。
 
 ```powershell
 .\gradlew.bat runClient
@@ -139,7 +140,7 @@ $env:JAVA_TOOL_OPTIONS = "-Dthebackrooms.selftest=true -Dthebackrooms.selftest.e
 .\gradlew.bat runServer -x downloadAssets
 ```
 
-依次加载 14 个维度、每层生成 3 个区块、检查调色板/天花板/层级门/生物群系刷新表，再检查 12 种实体能否构造与刷新表。
+依次加载 15 个维度、每层生成 3 个区块、检查调色板/天花板/层级门/生物群系刷新表，再检查 12 种实体能否构造与刷新表。
 最近一次：**全部通过**（`SELFTEST OK: 14 levels generated correctly`，0 失败，83 项检查）。
 
 ### 构建环境（重要）

@@ -99,5 +99,12 @@
   "message.thebackrooms.poolrooms_dawn": "The red drains away. The pools are calm again.",
   "entity.thebackrooms.closet_zombie": "The Janitor",
   "advancements.thebackrooms.closet.title": "The Janitor",
-  "advancements.thebackrooms.closet.description": "Killed by a vanilla zombie inside the Backrooms. It should have been kept out."
+  "advancements.thebackrooms.closet.description": "Killed by a vanilla zombie inside the Backrooms. It should have been kept out.",
+  "block.thebackrooms.crt_wall": "Aged Computer Wall",
+  "block.thebackrooms.crt_screen": "Dead Monitor",
+  "block.thebackrooms.crt_floor": "Dusty Computer Floor",
+  "block.thebackrooms.desk_beige": "Beige Computer Desk",
+  "block.thebackrooms.crt_monitor": "Still Running Monitor",
+  "block.thebackrooms.keyboard": "Old Keyboard",
+  "level.thebackrooms.level_2015": "Level 2015 — Abandoned Computers"
 }

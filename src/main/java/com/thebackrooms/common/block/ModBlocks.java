@@ -117,6 +117,25 @@ public final class ModBlocks {
     public static final RegistryObject<Block> RUN_WALL = BLOCKS.register("run_wall",
             () -> new Block(stone(MapColor.COLOR_BLACK)));
 
+    // ---------------------------------------------------------------- level 2015
+    public static final RegistryObject<Block> CRT_WALL = BLOCKS.register("crt_wall",
+            () -> new Block(wall(MapColor.TERRACOTTA_WHITE, SoundType.STONE)));
+    public static final RegistryObject<Block> CRT_SCREEN = BLOCKS.register("crt_screen",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLUE)
+                    .strength(1.4F, 6.0F).sound(SoundType.GLASS).lightLevel(state -> 4)));
+    public static final RegistryObject<Block> CRT_FLOOR = BLOCKS.register("crt_floor",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.8F).sound(SoundType.WOOL)));
+    public static final RegistryObject<Block> DESK_BEIGE = BLOCKS.register("desk_beige",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                    .strength(0.9F).sound(SoundType.WOOD)));
+    public static final RegistryObject<Block> CRT_MONITOR = BLOCKS.register("crt_monitor",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(0.9F).sound(SoundType.GLASS).lightLevel(state -> 12)));
+    public static final RegistryObject<Block> KEYBOARD = BLOCKS.register("keyboard",
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
+                    .strength(0.5F).sound(SoundType.WOOD)));
+
     // ---------------------------------------------------------------- the end
     public static final RegistryObject<Block> VOID_WHITE = BLOCKS.register("void_white",
             () -> new Block(stone(MapColor.SNOW)));
