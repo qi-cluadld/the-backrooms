@@ -1,0 +1,135 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "thebackrooms:cable": {
+    "sound": "metal",
+    "textures": "cable"
+  },
+  "thebackrooms:ceiling_tile": {
+    "sound": "stone",
+    "textures": "ceiling_tile"
+  },
+  "thebackrooms:concrete_floor": {
+    "sound": "stone",
+    "textures": "concrete_floor"
+  },
+  "thebackrooms:concrete_wall": {
+    "sound": "stone",
+    "textures": "concrete_wall"
+  },
+  "thebackrooms:crt_floor": {
+    "sound": "stone",
+    "textures": "crt_floor"
+  },
+  "thebackrooms:crt_monitor": {
+    "sound": "stone",
+    "textures": "crt_monitor"
+  },
+  "thebackrooms:crt_screen": {
+    "sound": "stone",
+    "textures": "crt_screen"
+  },
+  "thebackrooms:crt_wall": {
+    "sound": "stone",
+    "textures": "crt_wall"
+  },
+  "thebackrooms:cubicle_panel": {
+    "sound": "stone",
+    "textures": "cubicle_panel"
+  },
+  "thebackrooms:damp_carpet": {
+    "sound": "cloth",
+    "textures": "damp_carpet"
+  },
+  "thebackrooms:damp_wallpaper": {
+    "sound": "stone",
+    "textures": "damp_wallpaper"
+  },
+  "thebackrooms:desk_beige": {
+    "sound": "stone",
+    "textures": "desk_beige"
+  },
+  "thebackrooms:fluorescent_lamp": {
+    "sound": "stone",
+    "textures": "fluorescent_lamp"
+  },
+  "thebackrooms:hotel_carpet": {
+    "sound": "cloth",
+    "textures": "hotel_carpet"
+  },
+  "thebackrooms:hotel_panel": {
+    "sound": "stone",
+    "textures": "hotel_panel"
+  },
+  "thebackrooms:hotel_wall": {
+    "sound": "stone",
+    "textures": "hotel_wall"
+  },
+  "thebackrooms:keyboard": {
+    "sound": "stone",
+    "textures": "keyboard"
+  },
+  "thebackrooms:level_door": {
+    "sound": "stone",
+    "textures": "level_door"
+  },
+  "thebackrooms:metal_pipe": {
+    "sound": "metal",
+    "textures": "metal_pipe"
+  },
+  "thebackrooms:musty_carpet": {
+    "sound": "cloth",
+    "textures": "musty_carpet"
+  },
+  "thebackrooms:office_carpet": {
+    "sound": "cloth",
+    "textures": "office_carpet"
+  },
+  "thebackrooms:office_wall": {
+    "sound": "stone",
+    "textures": "office_wall"
+  },
+  "thebackrooms:pool_tile": {
+    "sound": "stone",
+    "textures": "pool_tile"
+  },
+  "thebackrooms:reality_tear": {
+    "sound": "stone",
+    "textures": "reality_tear"
+  },
+  "thebackrooms:run_wall": {
+    "sound": "stone",
+    "textures": "run_wall"
+  },
+  "thebackrooms:rusty_wall": {
+    "sound": "stone",
+    "textures": "rusty_wall"
+  },
+  "thebackrooms:steel_wall": {
+    "sound": "metal",
+    "textures": "steel_wall"
+  },
+  "thebackrooms:sunlamp": {
+    "sound": "stone",
+    "textures": "sunlamp"
+  },
+  "thebackrooms:supply_crate": {
+    "sound": "wood",
+    "textures": "supply_crate"
+  },
+  "thebackrooms:void_black": {
+    "sound": "stone",
+    "textures": "void_black"
+  },
+  "thebackrooms:void_white": {
+    "sound": "stone",
+    "textures": "void_white"
+  },
+  "thebackrooms:yellow_wallpaper": {
+    "sound": "stone",
+    "textures": "yellow_wallpaper"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "thebackrooms:ceiling_tile",
+      "register_to_create_menu": true,
+      "category": "Construction"
+    },
+    "components": {
+      "minecraft:destroy_time": {
+        "value": 2.0
+      },
+      "minecraft:explosion_resistance": {
+        "value": 6.0
+      },
+      "minecraft:map_color": "#A29F8A"
+    }
+  }
+}
