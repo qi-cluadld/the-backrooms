@@ -42,15 +42,20 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
  *       through (old chunks, reinforcement spawns, mobs carried in by another mod).</li>
  * </ol>
  *
- * <p>The one exception is the closet zombie, which is placed by hand in Level 0 and is how
- * the hidden advancement is earned.</p>
+ * <p>Two exceptions: the closet zombie, which is placed by hand in Level 0 and is how the
+ * hidden advancement is earned, and any mob another mod has tagged with
+ * {@link #VISITOR_TAG} - that tag is the public opt-in for companion mods whose entities are
+ * meant to walk into the levels (the tag is saved in NBT, so it survives dimension changes).</p>
  */
 public class SpawnGuard {
+    /** Public opt-in tag: mobs carrying it are treated as visitors and are never swept out. */
+    public static final String VISITOR_TAG = "thebackrooms:visitor";
 
     /** True for a mob that is allowed to exist inside our dimensions. */
     public static boolean isAllowed(net.minecraft.world.entity.Entity entity) {
         return entity instanceof Mob mob
                 && (ModEntities.isModMob(mob.getType())
+                        || mob.getTags().contains(VISITOR_TAG)
                         || mob.getTags().contains(HiddenCloset.ZOMBIE_TAG));
     }
 

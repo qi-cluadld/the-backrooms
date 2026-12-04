@@ -3,6 +3,14 @@
 All notable changes to The Backrooms. Versions before 1.0.0 were internal milestones
 during the initial build-out; 1.0.0 is the first public release.
 
+## 1.3.1 — visitors allowed
+
+- `SpawnGuard` now keeps any mob carrying the entity tag `thebackrooms:visitor` instead of
+  sweeping it out of the levels. That is the cross-mod opt-in for companion mods whose mobs are
+  meant to walk into the Backrooms — the SCP Foundation mod uses it for its guards and
+  Nine-Tailed Fox teams, which used to be discarded on arrival. The tag is saved in entity NBT,
+  so it survives dimension changes.
+
 ## 1.3.0 — Level 2015, the abandoned computer level
 
 - **A fifteenth level**: Level 2015, a floor of offices from the 2014-2016 hardware
